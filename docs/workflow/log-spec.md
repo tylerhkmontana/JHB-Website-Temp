@@ -1,0 +1,19 @@
+# Log Spec
+
+## 2026-06-05
+
+- Created workflow documentation for frontend, backend, system architecture, UI/UX, follow-up status, and update logging.
+- Moved the product requirements source of truth to `docs/product-requirements/index.md`.
+- Noted that requested style guideline files are currently missing from `docs/style-guidelines/`.
+- Implemented the initial Next.js App Router project with TypeScript, Tailwind CSS, local project data, home hero, menu view, and static `/work/[slug]` pages.
+- Upgraded Next.js to `15.5.19` after npm reported a critical advisory on the initially pinned version.
+- Verified `npm run lint` and `npm run build` pass.
+- Verified local HTTP 200 responses for `/` and `/work/project-one`.
+- Captured headless Chrome screenshots for desktop/mobile home and project detail pages; adjusted mobile hero headline line breaks to prevent overflow.
+- Recorded remaining placeholders: real project content, final email address, external form URL, missing style guideline files, and residual moderate npm audit advisories.
+- Added `.gitignore` for generated Next.js, dependency, build, env, and local system files.
+- Updated desktop home hero project pill navigation to align vertically at the viewport center.
+- Investigated broken styles from 404 `_next/static` dev assets on port 3001. Root cause was stale/concurrent Next dev servers sharing `.next` after a production build. Stopped stale servers and restarted a clean dev server on port 3001; current referenced CSS and JS assets return 200.
+- Suppressed root body hydration warnings caused by browser extensions injecting attributes such as `cz-shortcut-listen` before React hydration.
+- Fixed recurring dev 500 `__webpack_modules__[moduleId] is not a function` by stopping the corrupted port 3001 dev server, deleting generated `.next`, and restarting a clean dev server on port 3001. Added a workflow caution not to run production build while dev server is active.
+- Updated the desktop home hero to use a 3-word default slogan, constrained the headline to roughly 600px and repositioned it near the lower quarter of the viewport, moved supporting copy to the upper quarter near the 12th column of a 16-column grid, and added smoother preview fade-in motion for hover-driven text and image changes.
