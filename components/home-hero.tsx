@@ -75,22 +75,9 @@ export function HomeHero() {
             />
           </div>
 
-          <div className="hidden md:absolute md:inset-x-5 md:top-[24vh] md:grid md:grid-cols-[repeat(16,minmax(0,1fr))]">
-            <div className="col-start-12 col-span-4">
-              <div
-                className={`preview-fade-in-up max-w-[300px] text-base leading-relaxed ${
-                  activeProject ? "text-white" : "text-zinc-800"
-                }`}
-                key={`copy-${activeProject?.slug ?? "default"}`}
-              >
-                {activeProject?.summary ?? defaultHero.copy}
-              </div>
-            </div>
-          </div>
-
-          <div className="flex min-h-[calc(100dvh-5rem)] flex-col justify-end md:min-h-0">
+          <div className="pointer-events-none flex min-h-[calc(100dvh-5rem)] flex-col justify-end md:absolute md:inset-x-5 md:top-1/2 md:min-h-0 md:-translate-y-1/2 md:grid md:grid-cols-4 md:items-center md:gap-8">
             <h1
-              className={`font-display text-[clamp(3.4rem,13vw,4.8rem)] leading-[0.9] md:absolute md:bottom-[24vh] md:left-1/2 md:w-full md:max-w-[600px] md:-translate-x-1/2 md:text-center md:text-[clamp(4rem,7vw,7rem)] ${
+              className={`font-display text-[clamp(3.4rem,13vw,4.8rem)] leading-[0.9] md:col-start-3 md:row-start-1 md:self-center md:justify-self-end md:text-right md:text-[clamp(4.4rem,6.9vw,7.2rem)] md:tracking-tight ${
                 activeProject ? "text-white" : "text-zinc-950"
               }`}
               key={`headline-${activeProject?.slug ?? "default"}`}
@@ -101,6 +88,14 @@ export function HomeHero() {
                 <span className="preview-fade-in-up block">{defaultHero.title}</span>
               )}
             </h1>
+            <div
+              className={`preview-fade-in-up hidden max-w-[17rem] text-base leading-relaxed md:col-start-4 md:row-start-1 md:block md:self-center md:justify-self-start lg:max-w-[18rem] ${
+                activeProject ? "text-white" : "text-zinc-800"
+              }`}
+              key={`copy-${activeProject?.slug ?? "default"}`}
+            >
+              {activeProject?.summary ?? defaultHero.copy}
+            </div>
           </div>
 
           <div className="mt-8 self-end md:hidden">
