@@ -13,6 +13,11 @@ export type Project = {
   deliverables: string[];
   summary: string;
   heroImage: string;
+  logos?: {
+    src: string;
+    alt: string;
+    label: string;
+  }[];
   screenshots: string[];
   externalUrl?: string;
   palette: {
@@ -23,61 +28,100 @@ export type Project = {
 };
 
 export const contactEmail = "hello@jhb.studio";
-export const externalFormUrl = `mailto:${contactEmail}?subject=Project%20inquiry%20for%20JHB`;
+export const externalFormUrl = "/contact";
 
 export const projects: Project[] = [
   {
-    title: "Project One",
+    title: "Happy Tuna Ordering Platform",
     slug: "project-one",
-    industry: "Local service business",
-    clientType: "Small business",
+    industry: "Restaurant and online ordering",
+    clientType: "Local restaurant",
     problem:
-      "The team relied on calls, spreadsheets, and manual follow-ups to coordinate customer requests.",
+      "The restaurant needed a complete digital ordering flow that could support customer checkout, order tracking, staff operations, and delivery coordination.",
     solution:
-      "JHB designed a focused intake experience and an internal workflow that made requests easier to capture, review, and complete.",
+      "JHB built a full-stack ordering platform with a customer-facing web app, admin dashboard, order API, payment handling, and delivery integrations.",
     workflowImprovement:
-      "Customer information moved into one clear flow, reducing repeated handoffs and making next steps easier for staff to track.",
-    technologies: ["Next.js", "TypeScript", "Workflow design"],
+      "Customers can browse products, place orders, check out, and track order history while staff manage menu items, branches, orders, customers, and marketing from admin views.",
+    technologies: [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "Firebase",
+      "Stripe",
+      "Uber Direct"
+    ],
     result:
-      "The business gained a clearer intake process and a more reliable way to manage customer follow-up without adding operational complexity.",
-    projectType: "Workflow system",
-    stage: "Placeholder",
-    deliverables: ["Web experience", "Operational flow", "Admin handoff"],
+      "The project created a stronger foundation for online ordering, payment capture, delivery dispatch, scheduled orders, and restaurant-side operations.",
+    projectType: "Full-stack web app",
+    stage: "Built",
+    deliverables: [
+      "Customer ordering app",
+      "Checkout",
+      "Admin dashboard",
+      "Order API",
+      "Payment and delivery integrations"
+    ],
     summary:
-      "A workflow-first customer intake experience for a local service business.",
-    heroImage: "Placeholder gradient visual for Project One",
+      "A restaurant ordering platform with customer checkout, admin operations, payment processing, and delivery coordination.",
+    heroImage: "Placeholder image area for restaurant ordering web app",
+    logos: [
+      {
+        src: "/work/happytuna/logo.avif",
+        alt: "Happy Tuna logo",
+        label: "Happy Tuna"
+      }
+    ],
     screenshots: [],
     palette: {
-      background: "from-zinc-950 via-neutral-800 to-stone-500",
+      background: "from-zinc-950 via-red-900 to-amber-400",
       foreground: "text-white",
-      accent: "bg-lime-300"
+      accent: "bg-amber-300"
     }
   },
   {
-    title: "Project Two",
+    title: "Beauty & Skincare Websites",
     slug: "project-two",
-    industry: "Food and ordering",
-    clientType: "Local business",
+    industry: "Beauty, skincare, and wellness",
+    clientType: "Service brands",
     problem:
-      "Orders were tracked across disconnected messages, making it difficult to see status, timing, and customer details.",
+      "Beauty and skincare businesses need websites that communicate services clearly, feel aligned with the brand, and make it easy for visitors to move toward booking or contact.",
     solution:
-      "JHB mapped the ordering process and created a digital flow for order capture, status visibility, and staff coordination.",
+      "JHB created two service-focused website experiences with branded landing pages, treatment and service pages, booking entry points, and admin-facing support tools.",
     workflowImprovement:
-      "Order details became easier to find and update, helping the team reduce confusion during busy operating windows.",
-    technologies: ["Next.js", "TypeScript", "Order flow planning"],
+      "Service details, promotions, booking paths, and staff follow-up moved into clearer digital flows that are easier for customers to understand and easier for teams to manage.",
+    technologies: ["React", "TypeScript", "Vite", "Tailwind CSS", "Firebase"],
     result:
-      "The workflow became more structured and easier for staff to operate consistently.",
-    projectType: "Order workflow",
-    stage: "Placeholder",
-    deliverables: ["Order flow", "Status model", "Customer touchpoints"],
+      "The sites give each brand a more polished digital presence while supporting practical service discovery, appointment interest, and internal booking management.",
+    projectType: "Website collection",
+    stage: "Built",
+    deliverables: [
+      "Brand websites",
+      "Service pages",
+      "Booking flow",
+      "Admin tools"
+    ],
     summary:
-      "A cleaner order workflow designed to replace scattered manual tracking.",
-    heroImage: "Placeholder gradient visual for Project Two",
+      "A collection of beauty and skincare websites built around brand presentation, service discovery, booking, and admin support.",
+    heroImage: "Placeholder image area for beauty and skincare websites",
+    logos: [
+      {
+        src: "/work/beauty/grace-logo.png",
+        alt: "Grace Rest Skin Studio logo",
+        label: "Grace Rest Skin Studio"
+      },
+      {
+        src: "/work/beauty/iaesthetic-logo.png",
+        alt: "iAesthetic logo",
+        label: "iAesthetic"
+      }
+    ],
     screenshots: [],
     palette: {
-      background: "from-sky-950 via-cyan-700 to-emerald-300",
+      background: "from-stone-950 via-rose-700 to-pink-200",
       foreground: "text-white",
-      accent: "bg-cyan-200"
+      accent: "bg-pink-200"
     }
   },
   {

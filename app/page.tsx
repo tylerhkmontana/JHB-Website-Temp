@@ -104,19 +104,20 @@ export default function HomePage() {
             Start with the workflow that feels too manual.
           </h2>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a
+            <Link
               className="focus-ring rounded-full bg-zinc-950 px-5 py-3 text-sm text-white transition hover:bg-zinc-700"
               href={externalFormUrl}
             >
               Start a project
-            </a>
-            <a
+            </Link>
+            <Link
               className="focus-ring rounded-full bg-zinc-100 px-5 py-3 text-sm transition hover:bg-zinc-200"
-              href={`mailto:${contactEmail}`}
+              href="/contact"
             >
-              {contactEmail}
-            </a>
+              Open contact form
+            </Link>
           </div>
+          <p className="mt-4 text-sm text-zinc-500">{contactEmail}</p>
         </div>
       </section>
     </main>

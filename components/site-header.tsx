@@ -19,10 +19,10 @@ export function SiteHeader() {
           Menu
         </button>
         <Link
-          className="focus-ring justify-self-center text-xl font-semibold tracking-tight"
+          className="focus-ring justify-self-center text-sm font-medium uppercase tracking-[0.24em] text-zinc-700"
           href="/"
         >
-          JHB
+          jhb web studio
         </Link>
         <div className="justify-self-end">
           <ContactIcon />

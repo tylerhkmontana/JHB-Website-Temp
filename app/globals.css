@@ -67,3 +67,118 @@ a {
 .preview-fade-in-up {
   animation: preview-fade-in-up 420ms cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+@keyframes logo-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.logo-spin-slow {
+  animation: logo-spin-slow 14s linear infinite;
+}
+
+@keyframes logo-float-soft-a {
+  0% {
+    transform: translateY(0) rotate(-2deg);
+  }
+
+  50% {
+    transform: translateY(-8px) rotate(1deg);
+  }
+
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+}
+
+@keyframes logo-float-soft-b {
+  0% {
+    transform: translateY(-3px) rotate(2deg);
+  }
+
+  50% {
+    transform: translateY(5px) rotate(-1deg);
+  }
+
+  100% {
+    transform: translateY(-3px) rotate(2deg);
+  }
+}
+
+.logo-float-soft-a {
+  animation: logo-float-soft-a 7s ease-in-out infinite;
+}
+
+.logo-float-soft-b {
+  animation: logo-float-soft-b 8s ease-in-out infinite;
+}
+
+.menu-overlay {
+  opacity: 0;
+  transition: opacity 650ms ease;
+}
+
+.menu-overlay-header,
+.menu-overlay-body {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 1000ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1000ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.menu-overlay-item,
+.menu-overlay-card,
+.menu-overlay-case-studies {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 1000ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1000ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.menu-overlay[data-state="open"] {
+  opacity: 1;
+}
+
+.menu-overlay[data-state="open"] .menu-overlay-header,
+.menu-overlay[data-state="open"] .menu-overlay-body,
+.menu-overlay[data-state="open"] .menu-overlay-item,
+.menu-overlay[data-state="open"] .menu-overlay-card,
+.menu-overlay[data-state="open"] .menu-overlay-case-studies {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.menu-overlay[data-state="closed"] .menu-overlay-header,
+.menu-overlay[data-state="closed"] .menu-overlay-body,
+.menu-overlay[data-state="closed"] .menu-overlay-item,
+.menu-overlay[data-state="closed"] .menu-overlay-card,
+.menu-overlay[data-state="closed"] .menu-overlay-case-studies {
+  transition-duration: 650ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-overlay,
+  .menu-overlay-header,
+  .menu-overlay-body,
+  .menu-overlay-item,
+  .menu-overlay-card,
+  .menu-overlay-case-studies,
+  .logo-spin-slow {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .logo-float-soft-a,
+  .logo-float-soft-b {
+    animation: none;
+  }
+}

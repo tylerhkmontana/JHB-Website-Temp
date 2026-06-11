@@ -7,7 +7,7 @@ export const metadata: Metadata = {
     template: "%s | JHB"
   },
   description:
-    "JHB is a New York-based small development studio building websites, apps, and workflow automation for small businesses that want to reduce manual work and improve customer experience.",
+    "JHB is a New York-based development studio building custom websites and web apps for brands, services, and local businesses.",
   openGraph: {
     title: "JHB | Workflow-Focused Web, App, and Automation Studio",
     description:

@@ -1,11 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { ContactIcon } from "@/components/contact-icon";
 import { ProjectPills } from "@/components/project-pills";
-import { ProjectVisual } from "@/components/project-visual";
-import { contactEmail, externalFormUrl, projects } from "@/lib/projects";
+import { externalFormUrl, projects } from "@/lib/projects";
 
 type MenuOverlayProps = {
   open: boolean;
@@ -17,7 +16,7 @@ const navItems = [
   { label: "Services", href: "/#services" },
   { label: "Approach", href: "/#approach" },
   { label: "About", href: "/#about" },
-  { label: "Contact", href: `mailto:${contactEmail}` }
+  { label: "Contact", href: "/contact" }
 ];
 
 const workflowCards = [
@@ -28,7 +27,33 @@ const workflowCards = [
   "Integrations"
 ];
 
+const MENU_EXIT_DURATION_MS = 650;
+
 export function MenuOverlay({ open, onClose }: MenuOverlayProps) {
+  const [mounted, setMounted] = useState(open);
+  const [visible, setVisible] = useState(open);
+
+  useEffect(() => {
+    if (open) {
+      setMounted(true);
+      setVisible(false);
+
+      const frameId = window.requestAnimationFrame(() => {
+        setVisible(true);
+      });
+
+      return () => window.cancelAnimationFrame(frameId);
+    }
+
+    setVisible(false);
+
+    const timeoutId = window.setTimeout(() => {
+      setMounted(false);
+    }, MENU_EXIT_DURATION_MS);
+
+    return () => window.clearTimeout(timeoutId);
+  }, [open]);
+
   useEffect(() => {
     if (!open) {
       return;
@@ -44,19 +69,18 @@ export function MenuOverlay({ open, onClose }: MenuOverlayProps) {
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [onClose, open]);
 
-  if (!open) {
+  if (!mounted) {
     return null;
   }
-
-  const previewProject = projects[0];
 
   return (
     <div
       aria-modal="true"
-      className="fixed inset-0 z-50 flex min-h-dvh flex-col bg-white text-zinc-950"
+      className="menu-overlay fixed inset-0 z-50 flex min-h-dvh flex-col bg-white text-zinc-950"
+      data-state={visible ? "open" : "closed"}
       role="dialog"
     >
-      <header className="grid grid-cols-3 items-center px-4 py-3 md:px-5">
+      <header className="menu-overlay-header grid grid-cols-3 items-center px-4 py-3 md:px-5">
         <button
           className="focus-ring justify-self-start rounded-full bg-zinc-100 px-4 py-2 text-sm leading-none transition hover:bg-zinc-200"
           onClick={onClose}
@@ -65,49 +89,47 @@ export function MenuOverlay({ open, onClose }: MenuOverlayProps) {
           Close x
         </button>
         <Link
-          className="focus-ring justify-self-center text-xl font-semibold tracking-tight"
+          className="focus-ring justify-self-center text-sm font-medium uppercase tracking-[0.24em] text-zinc-700"
           href="/"
           onClick={onClose}
         >
-          JHB
+          jhb web studio
         </Link>
         <div className="justify-self-end">
           <ContactIcon />
         </div>
       </header>
 
-      <div className="grid flex-1 grid-rows-[auto_1fr_auto] gap-8 px-4 pb-4 pt-8 md:grid-cols-[280px_minmax(360px,604px)_280px] md:grid-rows-1 md:items-center md:gap-8 md:px-5 md:pb-14">
+      <div className="menu-overlay-body grid flex-1 grid-rows-[auto_auto_1fr] gap-8 px-4 pb-4 pt-8 md:grid-cols-[280px_280px] md:grid-rows-1 md:items-center md:justify-between md:gap-8 md:px-5 md:pb-14">
         <aside className="order-2 md:order-1 md:self-center">
           <nav aria-label="Main menu" className="mb-10 flex flex-col items-start">
-            {navItems.map((item) => (
+            {navItems.map((item, index) => (
               <Link
-                className="focus-ring font-display text-3xl leading-tight text-zinc-950 transition hover:text-zinc-500 md:text-2xl"
+                className="menu-overlay-item focus-ring font-display text-3xl leading-tight text-zinc-950 transition hover:text-zinc-500 md:text-2xl"
                 href={item.href}
                 key={item.label}
                 onClick={onClose}
+                style={{ transitionDelay: `${160 + index * 90}ms` }}
               >
                 {item.label}
               </Link>
             ))}
           </nav>
 
-          <div className="hidden md:block">
+          <div
+            className="menu-overlay-case-studies hidden md:block"
+            style={{ transitionDelay: "520ms" }}
+          >
             <p className="mb-3 text-sm text-zinc-500">Case Studies</p>
             <ProjectPills mobileDirect projects={projects} />
           </div>
         </aside>
 
-        <div className="order-1 md:order-2">
-          <ProjectVisual
-            className="h-[333px] w-full md:h-[78vh]"
-            project={previewProject}
-          />
-        </div>
-
-        <aside className="order-3 flex gap-2 overflow-x-auto pb-2 md:flex-col md:overflow-visible md:pb-0">
+        <aside className="order-1 flex gap-2 overflow-x-auto pb-2 md:order-2 md:w-[280px] md:flex-col md:self-center md:overflow-visible md:pb-0">
           <a
-            className="focus-ring min-w-[224px] rounded-[8px] bg-zinc-100 p-4 transition hover:bg-zinc-200 md:min-w-0"
+            className="menu-overlay-card focus-ring min-w-[224px] rounded-[8px] bg-zinc-100 p-4 transition hover:bg-zinc-200 md:min-w-0"
             href={externalFormUrl}
+            style={{ transitionDelay: "300ms" }}
           >
             <p className="mb-4 text-sm">Start a project</p>
             <p className="text-sm leading-snug text-zinc-600">
@@ -115,10 +137,11 @@ export function MenuOverlay({ open, onClose }: MenuOverlayProps) {
               follow-ups?
             </p>
           </a>
-          {workflowCards.map((card) => (
+          {workflowCards.map((card, index) => (
             <div
-              className="min-w-[184px] rounded-[8px] bg-zinc-100 p-4 text-sm text-zinc-700 md:min-w-0"
+              className="menu-overlay-card min-w-[184px] rounded-[8px] bg-zinc-100 p-4 text-sm text-zinc-700 md:min-w-0"
               key={card}
+              style={{ transitionDelay: `${390 + index * 80}ms` }}
             >
               {card}
             </div>
