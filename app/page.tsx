@@ -26,6 +26,8 @@ export default function HomePage() {
                 className="aspect-[4/3] transition duration-300 group-hover:scale-[0.99]"
                 compact
                 project={project}
+                logoOnly
+                showCaption={false}
               />
               <div className="mt-4 flex items-start justify-between gap-4">
                 <div>
@@ -105,16 +107,16 @@ export default function HomePage() {
           </h2>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
-              className="focus-ring rounded-full bg-zinc-950 px-5 py-3 text-sm text-white transition hover:bg-zinc-700"
+              className="focus-ring inline-flex rounded-full bg-zinc-950 px-5 py-3 text-sm !text-white transition hover:bg-zinc-700 hover:!text-white"
               href={externalFormUrl}
             >
               Start a project
             </Link>
             <Link
-              className="focus-ring rounded-full bg-zinc-100 px-5 py-3 text-sm transition hover:bg-zinc-200"
-              href="/contact"
+              className="focus-ring px-1 py-3 text-sm text-zinc-700 underline underline-offset-4 transition hover:text-zinc-950"
+              href="/#work"
             >
-              Open contact form
+              View work
             </Link>
           </div>
           <p className="mt-4 text-sm text-zinc-500">{contactEmail}</p>

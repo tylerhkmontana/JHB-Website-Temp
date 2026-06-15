@@ -184,36 +184,31 @@ export const projects: Project[] = [
     }
   },
   {
-    title: "Beauty & Skincare Websites",
+    title: "iAesthetic",
     slug: "project-two",
     industry: "Beauty, skincare, and wellness",
-    clientType: "Service brands",
+    clientType: "Beauty service brand",
     problem:
-      "Beauty and skincare businesses need websites that communicate services clearly, feel aligned with the brand, and make it easy for visitors to move toward booking or contact.",
+      "The brand needed a website that could present treatments clearly, support service discovery, and guide visitors toward booking or contact without losing the premium feel of the business.",
     solution:
-      "JHB created two service-focused website experiences with branded landing pages, treatment and service pages, booking entry points, and admin-facing support tools.",
+      "JHB built a service-focused website with branded landing pages, treatment details, booking entry points, and supporting admin-facing structure.",
     workflowImprovement:
-      "Service details, promotions, booking paths, and staff follow-up moved into clearer digital flows that are easier for customers to understand and easier for teams to manage.",
+      "Treatment details, promotions, booking paths, and staff follow-up moved into clearer digital flows that are easier for customers to understand and easier for the team to manage.",
     technologies: ["React", "TypeScript", "Vite", "Tailwind CSS", "Firebase"],
     result:
-      "The sites give each brand a more polished digital presence while supporting practical service discovery, appointment interest, and internal booking management.",
-    projectType: "Website collection",
+      "The website gives the brand a more polished digital presence while supporting service discovery, appointment interest, and internal booking management.",
+    projectType: "Brand website",
     stage: "Built",
     deliverables: [
-      "Brand websites",
+      "Brand website",
       "Service pages",
       "Booking flow",
       "Admin tools"
     ],
     summary:
-      "A collection of beauty and skincare websites built around brand presentation, service discovery, booking, and admin support.",
-    heroImage: "Placeholder image area for beauty and skincare websites",
+      "A beauty website built around brand presentation, service discovery, booking, and admin support.",
+    heroImage: "Placeholder image area for iAesthetic website",
     logos: [
-      {
-        src: "/work/beauty/grace-logo.png",
-        alt: "Grace Rest Skin Studio logo",
-        label: "Grace Rest Skin Studio"
-      },
       {
         src: "/work/beauty/iaesthetic-logo.png",
         alt: "iAesthetic logo",
@@ -228,30 +223,37 @@ export const projects: Project[] = [
     }
   },
   {
-    title: "Project Three",
+    title: "Grace Rest Skin Studio",
     slug: "project-three",
-    industry: "Appointments and booking",
-    clientType: "Service operator",
+    industry: "Skincare and wellness",
+    clientType: "Skincare studio",
     problem:
-      "Booking requests required repeated back-and-forth communication and manual schedule checks.",
+      "The studio needed a clearer online presence that could explain services, reflect the brand atmosphere, and make it easier for visitors to move toward booking or contact.",
     solution:
-      "JHB structured a booking flow that clarified request details, availability expectations, and confirmation steps.",
+      "JHB created a skincare studio website with service pages, brand-led presentation, booking entry points, and supporting administrative structure.",
     workflowImprovement:
-      "The booking process became easier for customers to start and easier for the business to respond to consistently.",
-    technologies: ["Next.js", "TypeScript", "UX design"],
+      "Service discovery, booking paths, and client follow-up moved into a clearer digital flow that is easier for visitors to understand and easier for the studio to manage.",
+    technologies: ["React", "TypeScript", "Vite", "Tailwind CSS", "Firebase"],
     result:
-      "The client gained a clearer appointment request path and reduced ambiguity around follow-up.",
-    projectType: "Booking flow",
-    stage: "Placeholder",
-    deliverables: ["Booking UX", "Request structure", "Follow-up flow"],
+      "The site establishes a more polished digital presence for the studio while creating a stronger foundation for service discovery and booking conversion.",
+    projectType: "Brand website",
+    stage: "Built",
+    deliverables: ["Brand website", "Service pages", "Booking flow", "Admin tools"],
     summary:
-      "A booking-focused experience that reduces manual back-and-forth.",
-    heroImage: "Placeholder gradient visual for Project Three",
+      "A skincare studio website built around brand atmosphere, service discovery, booking, and admin support.",
+    heroImage: "Placeholder image area for Grace Rest Skin Studio website",
+    logos: [
+      {
+        src: "/work/beauty/grace-logo.png",
+        alt: "Grace Rest Skin Studio logo",
+        label: "Grace Rest Skin Studio"
+      }
+    ],
     screenshots: [],
     palette: {
-      background: "from-rose-950 via-red-600 to-orange-300",
+      background: "from-stone-950 via-rose-700 to-[#e6c9c3]",
       foreground: "text-white",
-      accent: "bg-orange-200"
+      accent: "bg-[#e6c9c3]"
     }
   },
   {
