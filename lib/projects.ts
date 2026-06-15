@@ -18,6 +18,23 @@ export type Project = {
     alt: string;
     label: string;
   }[];
+  highlights?: {
+    sectionLabel: string;
+    title: string;
+    description: string;
+    items: {
+      eyebrow: string;
+      title: string;
+      description: string;
+      bullets: string[];
+      image?: {
+        src?: string;
+        alt: string;
+        hint: string;
+      };
+      layout?: "feature" | "standard";
+    }[];
+  };
   screenshots: string[];
   externalUrl?: string;
   palette: {
@@ -32,7 +49,7 @@ export const externalFormUrl = "/contact";
 
 export const projects: Project[] = [
   {
-    title: "Happy Tuna Ordering Platform",
+    title: "Happy Tuna",
     slug: "project-one",
     industry: "Restaurant and online ordering",
     clientType: "Local restaurant",
@@ -73,6 +90,92 @@ export const projects: Project[] = [
         label: "Happy Tuna"
       }
     ],
+    highlights: {
+      sectionLabel: "Platform Highlights",
+      title:
+        "A custom restaurant ordering platform built for customer checkout, staff operations, and delivery workflows.",
+      description:
+        "Happy Tuna is a full-stack web platform that brings ordering, branch management, delivery coordination, and customer retention tools into one system.",
+      items: [
+        {
+          eyebrow: "01",
+          title: "Customer Ordering Experience",
+          description:
+            "The ordering flow supports menu browsing, guest checkout, saved account paths, phone verification, and payment handling without breaking the purchase journey.",
+          bullets: [
+            "Guest and signed-in checkout paths",
+            "Address and recipient phone verification",
+            "Stripe payment flow across web ordering"
+          ],
+          image: {
+            alt: "Placeholder for Happy Tuna checkout experience",
+            hint: "Checkout or cart flow screenshot"
+          },
+          layout: "feature"
+        },
+        {
+          eyebrow: "02",
+          title: "Smart Delivery and Scheduling",
+          description:
+            "The platform handles pickup or delivery, scheduled ordering, ETA support, and branch selection logic that adapts to the customer's address and cart compatibility.",
+          bullets: [
+            "Scheduled orders and timing validation",
+            "Delivery ETA and quote support",
+            "Nearest-branch matching with compatibility checks"
+          ],
+          image: {
+            alt: "Placeholder for Happy Tuna scheduling and delivery tools",
+            hint: "Delivery timing or order scheduling screenshot"
+          }
+        },
+        {
+          eyebrow: "03",
+          title: "Branch-Aware Menu Control",
+          description:
+            "Managers can control what is visible and available at each branch, including sold-out states, modifier overrides, and operating-hour rules that affect ordering.",
+          bullets: [
+            "Per-branch menu assignments",
+            "Sold-out and modifier override controls",
+            "Branch hours and operational status management"
+          ],
+          image: {
+            alt: "Placeholder for Happy Tuna branch and menu management",
+            hint: "Menu CMS or branch settings screenshot"
+          }
+        },
+        {
+          eyebrow: "04",
+          title: "Real-Time Order Operations",
+          description:
+            "The admin side includes live order handling, scheduled order tabs, prep-time settings, refunds, and native-app support for faster restaurant-side execution.",
+          bullets: [
+            "Pending, scheduled, and completed order views",
+            "Prep-time controls and auto-accept support",
+            "Refund and order action workflows"
+          ],
+          image: {
+            alt: "Placeholder for Happy Tuna operations dashboard",
+            hint: "Order dashboard screenshot"
+          },
+          layout: "feature"
+        },
+        {
+          eyebrow: "05",
+          title: "Retention and Marketing Tools",
+          description:
+            "Beyond transactions, the system includes campaigns, memberships, and gift card management so repeat-purchase mechanics live inside the same platform.",
+          bullets: [
+            "Campaign and promotion management",
+            "Membership-based pricing and benefits",
+            "Gift card purchase and overview tools"
+          ],
+          image: {
+            alt: "Placeholder for Happy Tuna marketing dashboard",
+            hint: "Campaign or gift card dashboard screenshot"
+          }
+        }
+      ]
+    },
     screenshots: [],
     palette: {
       background: "from-zinc-950 via-red-900 to-amber-400",

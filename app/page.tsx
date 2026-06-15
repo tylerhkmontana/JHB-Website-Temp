@@ -88,9 +88,9 @@ export default function HomePage() {
       >
         <p className="text-sm text-zinc-500">About</p>
         <p className="max-w-3xl text-2xl leading-snug">
-          JHB is a New York-based small development studio working with local
-          businesses, small teams, and early-stage startups. Remote projects are
-          welcome.
+          JHB is a New York-based development studio working with local
+          businesses, independent teams, and early-stage startups. Remote
+          projects are welcome.
         </p>
       </section>
 

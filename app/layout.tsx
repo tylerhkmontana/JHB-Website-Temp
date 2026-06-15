@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "JHB | Workflow-Focused Web, App, and Automation Studio",
     description:
-      "New York-based web, app, and workflow automation for small businesses.",
+      "New York-based web, app, and workflow automation for local businesses and growing teams.",
     siteName: "JHB",
     type: "website"
   }

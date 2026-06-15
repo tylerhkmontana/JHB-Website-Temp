@@ -16,7 +16,7 @@ export function ProjectVisual({
   neutralLogoPreview = false,
   showCaption = true
 }: ProjectVisualProps) {
-  const mock = getProjectMock(project.slug);
+  const mock = getProjectMock(project);
   const isHappyTuna = project.slug === "project-one";
   const isBeauty = project.slug === "project-two";
 
@@ -109,20 +109,22 @@ export function ProjectVisual({
         </div>
       </div>
       {showCaption ? (
-        <div className="absolute inset-x-6 bottom-6 flex items-end justify-between gap-4">
-          <div>
-            <p className="text-xs uppercase tracking-[0.18em] text-white/70">
-              {project.projectType}
-            </p>
-            <p
-              className={`font-display text-white ${
-                compact ? "text-3xl" : "text-5xl"
-              }`}
-            >
-              {project.title}
-            </p>
+        <div className="absolute inset-x-0 bottom-6 px-4 md:px-5">
+          <div className="mx-auto flex w-full max-w-6xl items-end justify-between gap-4">
+            <div>
+              <p className="text-xs uppercase tracking-[0.18em] text-white/70">
+                {project.projectType}
+              </p>
+              <p
+                className={`font-display text-white ${
+                  compact ? "text-3xl" : "text-5xl"
+                }`}
+              >
+                {project.title}
+              </p>
+            </div>
+            <span className={`size-3 rounded-full ${project.palette.accent}`} />
           </div>
-          <span className={`size-3 rounded-full ${project.palette.accent}`} />
         </div>
       ) : null}
     </div>
@@ -189,8 +191,8 @@ function ProjectLogoPreview({
   );
 }
 
-function getProjectMock(slug: string) {
-  if (slug === "project-one") {
+function getProjectMock(project: Project) {
+  if (project.slug === "project-one") {
     return {
       sideItems: ["Menu", "Checkout", "Orders"],
       primaryItems: ["Cart", "Payment", "Delivery"],
@@ -198,7 +200,7 @@ function getProjectMock(slug: string) {
     };
   }
 
-  if (slug === "project-two") {
+  if (project.slug === "project-two") {
     return {
       sideItems: ["Home", "Services", "Booking"],
       primaryItems: ["Treatments", "Promos", "Contact"],
@@ -206,9 +208,14 @@ function getProjectMock(slug: string) {
     };
   }
 
+  const deliverables = project.deliverables.slice(0, 3);
+  const primaryItems = project.technologies.slice(0, 3);
+
   return {
-    sideItems: ["Plan", "Build", "Launch"],
-    primaryItems: ["UX", "App", "Ops"],
-    statusItems: ["Clear", "Useful", "Live"]
+    sideItems:
+      deliverables.length > 0 ? deliverables : ["Plan", "Build", "Launch"],
+    primaryItems:
+      primaryItems.length > 0 ? primaryItems : ["UX", "App", "Ops"],
+    statusItems: ["Built", "Active", "Live"]
   };
 }
