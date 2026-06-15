@@ -21,6 +21,7 @@ export function ProjectVisual({
   const mock = getProjectMock(project);
   const isHappyTuna = project.slug === "project-one";
   const isBeauty = project.slug === "project-two" || project.slug === "project-three";
+  const isGrace = project.slug === "project-three";
   const logoOnlyBackground = getLogoOnlyBackground(project.slug);
 
   return (
@@ -51,6 +52,8 @@ export function ProjectVisual({
               className={`flex h-[112px] w-[112px] items-center justify-center rounded-[8px] border border-white/25 shadow-2xl md:h-[144px] md:w-[144px] ${
                 isHappyTuna && !neutralLogoPreview
                   ? "bg-[#EE2C4D]"
+                  : isGrace
+                    ? "bg-[#4F7F6C]"
                   : isBeauty
                     ? "bg-[#efe1dd]"
                     : "bg-white/20"
@@ -93,6 +96,8 @@ export function ProjectVisual({
                     className={`mb-3 flex h-24 items-center justify-center overflow-hidden rounded-[8px] md:h-32 ${
                       isHappyTuna && !neutralLogoPreview
                         ? "bg-[#EE2C4D]"
+                        : isGrace
+                          ? "bg-[#4F7F6C]"
                         : isBeauty
                           ? "bg-[#efe1dd]"
                           : "bg-gradient-to-br from-zinc-300 to-zinc-100"
@@ -264,7 +269,7 @@ function getLogoOnlyBackground(slug: string) {
   }
 
   if (slug === "project-three") {
-    return "bg-[#e6c9c3]";
+    return "bg-[#4F7F6C]";
   }
 
   if (slug === "project-four") {

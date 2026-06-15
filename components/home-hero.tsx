@@ -75,28 +75,60 @@ export function HomeHero() {
             />
           </div>
 
-          <div className="pointer-events-none flex min-h-[calc(100dvh-5rem)] flex-col justify-end md:absolute md:inset-x-5 md:top-1/2 md:min-h-0 md:-translate-y-1/2 md:grid md:grid-cols-4 md:items-center md:gap-8">
+          <div className="pointer-events-none flex min-h-[calc(100dvh-5rem)] flex-col justify-end md:hidden">
             <h1
-              className={`font-display text-[clamp(3.4rem,13vw,4.8rem)] leading-[0.9] md:col-start-3 md:row-start-1 md:self-center md:justify-self-end md:text-right md:text-[clamp(4.4rem,6.9vw,7.2rem)] md:tracking-tight ${
+              className={`font-display text-[clamp(3.4rem,13vw,4.8rem)] leading-[0.9] ${
                 activeProject ? "text-white" : "text-zinc-950"
               }`}
-              key={`headline-${activeProject?.slug ?? "default"}`}
+              key={`headline-mobile-${activeProject?.slug ?? "default"}`}
             >
-              {activeProject ? (
-                <span className="preview-fade-in-up block">{activeProject.title}</span>
-              ) : (
-                <span className="preview-fade-in-up block">{defaultHero.title}</span>
-              )}
+              <span className="preview-fade-in-up block">
+                {activeProject ? activeProject.title : defaultHero.title}
+              </span>
             </h1>
             <div
-              className={`preview-fade-in-up hidden max-w-[17rem] text-base leading-relaxed md:col-start-4 md:row-start-1 md:block md:self-center md:justify-self-start lg:max-w-[18rem] ${
+              className={`preview-fade-in-up mt-4 text-base leading-relaxed ${
                 activeProject ? "text-white" : "text-zinc-800"
               }`}
-              key={`copy-${activeProject?.slug ?? "default"}`}
+              key={`copy-mobile-${activeProject?.slug ?? "default"}`}
             >
               {activeProject?.summary ?? defaultHero.copy}
             </div>
           </div>
+
+          {!activeProject ? (
+            <div className="pointer-events-none hidden md:absolute md:inset-x-5 md:top-1/2 md:grid md:min-h-0 md:-translate-y-1/2 md:grid-cols-4 md:items-center md:gap-8">
+              <h1
+                className="font-display text-zinc-950 md:col-start-3 md:row-start-1 md:self-center md:justify-self-end md:text-right md:text-[clamp(4.4rem,6.9vw,7.2rem)] md:leading-[0.9] md:tracking-tight"
+                key="headline-default"
+              >
+                <span className="preview-fade-in-up block">{defaultHero.title}</span>
+              </h1>
+              <div
+                className="preview-fade-in-up hidden max-w-[17rem] text-base leading-relaxed text-zinc-800 md:col-start-4 md:row-start-1 md:block md:self-center md:justify-self-start lg:max-w-[18rem]"
+                key="copy-default"
+              >
+                {defaultHero.copy}
+              </div>
+            </div>
+          ) : (
+            <div className="pointer-events-none hidden md:absolute md:inset-x-0 md:bottom-10 md:block md:px-5">
+              <div className="mx-auto flex w-full max-w-5xl items-end justify-center gap-8 text-center">
+                <h1
+                  className="font-display text-[clamp(4.4rem,6.9vw,7.2rem)] leading-[0.9] tracking-tight text-white"
+                  key={`headline-preview-${activeProject.slug}`}
+                >
+                  <span className="preview-fade-in-up block">{activeProject.title}</span>
+                </h1>
+                <div
+                  className="preview-fade-in-up max-w-[24rem] pb-3 text-left text-base leading-relaxed text-white lg:max-w-[28rem]"
+                  key={`copy-preview-${activeProject.slug}`}
+                >
+                  {activeProject.summary}
+                </div>
+              </div>
+            </div>
+          )}
 
           <div className="mt-8 self-end md:hidden">
             <p className="mb-6 max-w-[32ch] text-sm leading-relaxed text-zinc-700">

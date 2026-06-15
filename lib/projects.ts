@@ -251,9 +251,9 @@ export const projects: Project[] = [
     ],
     screenshots: [],
     palette: {
-      background: "from-stone-950 via-rose-700 to-[#e6c9c3]",
+      background: "from-[#1f3b30] via-[#3d6656] to-[#4F7F6C]",
       foreground: "text-white",
-      accent: "bg-[#e6c9c3]"
+      accent: "bg-[#4F7F6C]"
     }
   },
   {
