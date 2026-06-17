@@ -1,5 +1,10 @@
 # Log Spec
 
+## 2026-06-17
+
+- Standardized the home hero responsive breakpoint so all widths below `772px` use the mobile layout, removing the previous gap between `566px` and `771px`.
+- Kept the desktop hero behavior at `772px` and above for hover preview, centered project pills, and desktop headline/copy layout.
+
 ## 2026-06-05
 
 - Created workflow documentation for frontend, backend, system architecture, UI/UX, follow-up status, and update logging.
