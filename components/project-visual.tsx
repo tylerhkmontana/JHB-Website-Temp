@@ -1,10 +1,11 @@
-import Image from "next/image";
 import type { Project } from "@/lib/projects";
 
 type ProjectVisualProps = {
   project: Project;
   className?: string;
   compact?: boolean;
+  compactMockup?: boolean;
+  showOverlay?: boolean;
   neutralLogoPreview?: boolean;
   showCaption?: boolean;
   logoOnly?: boolean;
@@ -14,6 +15,8 @@ export function ProjectVisual({
   project,
   className = "",
   compact = false,
+  compactMockup = false,
+  showOverlay = false,
   neutralLogoPreview = false,
   showCaption = true,
   logoOnly = false
@@ -33,7 +36,7 @@ export function ProjectVisual({
       role="img"
     >
       {logoOnly ? null : (
-        <div className="absolute inset-0 opacity-70">
+        <div className="absolute inset-0 z-0 opacity-70">
           <div
             className="absolute left-[8%] top-[18%] h-[42%] w-[18%] rotate-[24deg] rounded-full bg-white/35 blur-xl"
           />
@@ -45,7 +48,8 @@ export function ProjectVisual({
           />
         </div>
       )}
-      <div className="absolute inset-0 flex items-center justify-center px-6 py-12">
+      {showOverlay ? <div className="absolute inset-0 z-10 bg-black/20" /> : null}
+      <div className="absolute inset-0 z-20 flex items-center justify-center px-6 py-12">
         {logoOnly ? (
           <div className="flex items-center justify-center">
             <div
@@ -66,13 +70,27 @@ export function ProjectVisual({
             </div>
           </div>
         ) : (
-          <div className="relative h-[72%] w-full max-w-[760px]">
-            <div className="absolute left-0 top-8 hidden h-[70%] w-[34%] rounded-[8px] border border-white/20 bg-white/15 p-4 shadow-2xl backdrop-blur-md md:block">
-              <div className="mb-5 h-2 w-16 rounded-full bg-white/60" />
-              <div className="space-y-3">
+          <div
+            className={`relative w-full max-w-[760px] ${
+              compactMockup ? "h-[53%] min-h-[18rem] -translate-y-[10%]" : "h-[72%]"
+            }`}
+          >
+            <div
+              className={`absolute left-0 hidden w-[34%] rounded-[8px] border border-white/20 bg-white/15 shadow-2xl backdrop-blur-md md:block ${
+                compactMockup ? "top-6 h-[64%] p-3" : "top-8 h-[70%] p-4"
+              }`}
+            >
+              <div
+                className={`rounded-full bg-white/60 ${
+                  compactMockup ? "mb-4 h-2 w-14" : "mb-5 h-2 w-16"
+                }`}
+              />
+              <div className={compactMockup ? "space-y-2.5" : "space-y-3"}>
                 {mock.sideItems.map((item) => (
                   <div
-                    className="flex items-center justify-between rounded-[8px] bg-white/15 px-3 py-2 text-[11px] text-white/80"
+                    className={`flex items-center justify-between rounded-[8px] bg-white/15 text-[11px] text-white/80 ${
+                      compactMockup ? "px-2.5 py-1.5" : "px-3 py-2"
+                    }`}
                     key={item}
                   >
                     {item}
@@ -82,18 +100,32 @@ export function ProjectVisual({
               </div>
             </div>
 
-            <div className="absolute left-1/2 top-1/2 h-full w-[78%] max-w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-[8px] border border-white/25 bg-white/90 p-4 text-zinc-950 shadow-2xl md:w-[58%]">
-              <div className="mb-4 flex items-center justify-between">
+            <div
+              className={`absolute left-1/2 top-1/2 w-[78%] max-w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-[8px] border border-white/25 bg-white/90 text-zinc-950 shadow-2xl md:w-[58%] ${
+                compactMockup ? "h-full p-3" : "h-full p-4"
+              }`}
+            >
+              <div className={compactMockup ? "mb-3 flex items-center justify-between" : "mb-4 flex items-center justify-between"}>
                 <div>
-                  <div className="mb-2 h-2 w-20 rounded-full bg-zinc-900/80" />
-                  <div className="h-2 w-32 rounded-full bg-zinc-300" />
+                  <div
+                    className={`rounded-full bg-zinc-900/80 ${
+                      compactMockup ? "mb-1.5 h-2 w-[4.5rem]" : "mb-2 h-2 w-20"
+                    }`}
+                  />
+                  <div className={`rounded-full bg-zinc-300 ${compactMockup ? "h-2 w-28" : "h-2 w-32"}`} />
                 </div>
                 <span className={`size-3 rounded-full ${project.palette.accent}`} />
               </div>
-              <div className="grid h-[calc(100%-2.25rem)] grid-rows-[1fr_auto] gap-4">
-                <div className="rounded-[8px] bg-zinc-100 p-3">
+              <div
+                className={`grid h-[calc(100%-2.25rem)] grid-rows-[1fr_auto] ${
+                  compactMockup ? "gap-3" : "gap-4"
+                }`}
+              >
+                <div className={`rounded-[8px] bg-zinc-100 ${compactMockup ? "p-2.5" : "p-3"}`}>
                   <div
-                    className={`mb-3 flex h-24 items-center justify-center overflow-hidden rounded-[8px] md:h-32 ${
+                    className={`mb-3 flex items-center justify-center overflow-hidden rounded-[8px] ${
+                      compactMockup ? "h-20 md:h-28" : "h-24 md:h-32"
+                    } ${
                       isHappyTuna && !neutralLogoPreview
                         ? "bg-[#EE2C4D]"
                         : isGrace
@@ -108,15 +140,17 @@ export function ProjectVisual({
                       project={project}
                     />
                   </div>
-                  <div className="space-y-2">
+                  <div className={compactMockup ? "space-y-1.5" : "space-y-2"}>
                     <div className="h-2 w-3/4 rounded-full bg-zinc-900/80" />
                     <div className="h-2 w-1/2 rounded-full bg-zinc-300" />
                   </div>
                 </div>
-                <div className="grid grid-cols-3 gap-2">
+                <div className={compactMockup ? "grid grid-cols-3 gap-1.5" : "grid grid-cols-3 gap-2"}>
                   {mock.primaryItems.map((item) => (
                     <div
-                      className="rounded-[8px] bg-zinc-100 px-2 py-3 text-center text-[10px] font-medium leading-tight text-zinc-600"
+                      className={`rounded-[8px] bg-zinc-100 text-center text-[10px] font-medium leading-tight text-zinc-600 ${
+                        compactMockup ? "px-2 py-2.5" : "px-2 py-3"
+                      }`}
                       key={item}
                     >
                       {item}
@@ -126,11 +160,20 @@ export function ProjectVisual({
               </div>
             </div>
 
-            <div className="absolute bottom-3 right-0 hidden w-[30%] rounded-[8px] border border-white/25 bg-zinc-950/70 p-4 text-white shadow-2xl backdrop-blur-md lg:block">
-              <div className="mb-4 h-2 w-14 rounded-full bg-white/70" />
-              <div className="space-y-2">
+            <div
+              className={`absolute right-0 hidden w-[30%] rounded-[8px] border border-white/25 bg-zinc-950/70 text-white shadow-2xl backdrop-blur-md lg:block ${
+                compactMockup ? "bottom-3 p-3" : "bottom-3 p-4"
+              }`}
+            >
+              <div className={compactMockup ? "mb-3 h-2 w-12 rounded-full bg-white/70" : "mb-4 h-2 w-14 rounded-full bg-white/70"} />
+              <div className={compactMockup ? "space-y-1.5" : "space-y-2"}>
                 {mock.statusItems.map((item) => (
-                  <div className="rounded-[8px] bg-white/10 px-3 py-2 text-[11px]" key={item}>
+                  <div
+                    className={`rounded-[8px] bg-white/10 text-[11px] ${
+                      compactMockup ? "px-2.5 py-1.5" : "px-3 py-2"
+                    }`}
+                    key={item}
+                  >
                     {item}
                   </div>
                 ))}
@@ -140,7 +183,7 @@ export function ProjectVisual({
         )}
       </div>
       {showCaption ? (
-        <div className="absolute inset-x-0 bottom-6 px-4 md:px-5">
+        <div className="absolute inset-x-0 bottom-6 z-20 px-4 md:px-5">
           <div className="mx-auto flex w-full max-w-6xl items-end justify-between gap-4">
             <div>
               <p className="text-xs uppercase tracking-[0.18em] text-white/70">
@@ -183,11 +226,12 @@ function ProjectLogoPreview({
           isHappyTuna && !neutralLogoPreview ? "logo-spin-slow" : ""
         }`}
       >
-        <Image
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
           alt={logo.alt}
-          className="object-contain"
-          fill
-          sizes="96px"
+          className="absolute inset-0 h-full w-full object-contain"
+          decoding="async"
+          loading="eager"
           src={logo.src}
         />
       </div>
@@ -209,11 +253,12 @@ function ProjectLogoPreview({
           }`}
           key={logo.src}
         >
-          <Image
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
             alt={logo.alt}
-            className="object-contain"
-            fill
-            sizes="128px"
+            className="absolute inset-0 h-full w-full object-contain"
+            decoding="async"
+            loading="eager"
             src={logo.src}
           />
         </div>

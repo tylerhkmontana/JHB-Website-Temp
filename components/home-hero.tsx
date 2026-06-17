@@ -30,11 +30,12 @@ export function HomeHero() {
           {activeProject ? (
             <ProjectVisual
               className="h-full w-full rounded-none"
+              compactMockup
               project={activeProject}
+              showOverlay
               showCaption={false}
             />
           ) : null}
-          <div className="absolute inset-0 bg-black/20" />
         </div>
 
         <header
