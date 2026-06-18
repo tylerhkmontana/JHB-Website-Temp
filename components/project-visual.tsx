@@ -27,9 +27,10 @@ export function ProjectVisual({
   heroBackgroundClassName
 }: ProjectVisualProps) {
   const mock = getProjectMock(project);
-  const isHappyTuna = project.slug === "project-one";
-  const isBeauty = project.slug === "project-two" || project.slug === "project-three";
-  const isGrace = project.slug === "project-three";
+  const isHappyTuna = project.slug === "happy-tuna";
+  const isBeauty =
+    project.slug === "iaesthetic" || project.slug === "grace-rest-skin-studio";
+  const isGrace = project.slug === "grace-rest-skin-studio";
   const mockupRef = useRef<HTMLDivElement | null>(null);
   const mockupHeight = useElementHeight(mockupRef);
   const logoOnlyBackground = getLogoOnlyBackground(project.slug);
@@ -241,7 +242,7 @@ function ProjectLogoPreview({
 
   if (project.logos.length === 1) {
     const [logo] = project.logos;
-    const isHappyTuna = project.slug === "project-one";
+    const isHappyTuna = project.slug === "happy-tuna";
 
     return (
       <div
@@ -270,7 +271,8 @@ function ProjectLogoPreview({
               ? "left-[8%] logo-float-soft-a"
               : "right-[8%] translate-y-[-38%] logo-float-soft-b"
           } ${
-            project.slug === "project-two" || project.slug === "project-three"
+            project.slug === "iaesthetic" ||
+              project.slug === "grace-rest-skin-studio"
               ? "border-[#e6c9c3] bg-white/85"
               : "border-white bg-white/90"
           }`}
@@ -291,7 +293,7 @@ function ProjectLogoPreview({
 }
 
 function getProjectMock(project: Project) {
-  if (project.slug === "project-one") {
+  if (project.slug === "happy-tuna") {
     return {
       sideItems: ["Menu", "Checkout", "Orders"],
       primaryItems: ["Cart", "Payment", "Delivery"],
@@ -299,7 +301,7 @@ function getProjectMock(project: Project) {
     };
   }
 
-  if (project.slug === "project-two") {
+  if (project.slug === "iaesthetic") {
     return {
       sideItems: ["Home", "Services", "Booking"],
       primaryItems: ["Treatments", "Promos", "Contact"],
@@ -307,7 +309,7 @@ function getProjectMock(project: Project) {
     };
   }
 
-  if (project.slug === "project-three") {
+  if (project.slug === "grace-rest-skin-studio") {
     return {
       sideItems: ["Studio", "Services", "Contact"],
       primaryItems: ["Facials", "Booking", "Care"],
@@ -328,20 +330,20 @@ function getProjectMock(project: Project) {
 }
 
 function getLogoOnlyBackground(slug: string) {
-  if (slug === "project-one") {
+  if (slug === "happy-tuna") {
     return "bg-[#EE2C4D]";
   }
 
-  if (slug === "project-two") {
+  if (slug === "iaesthetic") {
     return "bg-[#efe1dd]";
   }
 
-  if (slug === "project-three") {
+  if (slug === "grace-rest-skin-studio") {
     return "bg-[#4F7F6C]";
   }
 
-  if (slug === "project-four") {
-    return "bg-[#67e8f9]";
+  if (slug === "goyohisgoyoh") {
+    return "bg-slate-800";
   }
 
   return "bg-zinc-200";

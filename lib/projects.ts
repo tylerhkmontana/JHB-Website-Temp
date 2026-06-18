@@ -50,7 +50,7 @@ export const externalFormUrl = "/contact";
 export const projects: Project[] = [
   {
     title: "Happy Tuna",
-    slug: "project-one",
+    slug: "happy-tuna",
     industry: "Restaurant and online ordering",
     clientType: "Local restaurant",
     problem:
@@ -177,15 +177,16 @@ export const projects: Project[] = [
       ]
     },
     screenshots: [],
+    externalUrl: "",
     palette: {
-      background: "from-zinc-950 via-red-900 to-amber-400",
+      background: "from-[#7f1026] via-[#EE2C4D] to-[#ff8aa0]",
       foreground: "text-white",
-      accent: "bg-amber-300"
+      accent: "bg-[#EE2C4D]"
     }
   },
   {
     title: "iAesthetic",
-    slug: "project-two",
+    slug: "iaesthetic",
     industry: "Beauty, skincare, and wellness",
     clientType: "Beauty service brand",
     problem:
@@ -216,15 +217,16 @@ export const projects: Project[] = [
       }
     ],
     screenshots: [],
+    externalUrl: "",
     palette: {
-      background: "from-stone-950 via-rose-700 to-pink-200",
+      background: "from-[#8c6f68] via-[#d8b7ae] to-[#efe1dd]",
       foreground: "text-white",
-      accent: "bg-pink-200"
+      accent: "bg-[#efe1dd]"
     }
   },
   {
     title: "Grace Rest Skin Studio",
-    slug: "project-three",
+    slug: "grace-rest-skin-studio",
     industry: "Skincare and wellness",
     clientType: "Skincare studio",
     problem:
@@ -250,6 +252,7 @@ export const projects: Project[] = [
       }
     ],
     screenshots: [],
+    externalUrl: "",
     palette: {
       background: "from-[#1f3b30] via-[#3d6656] to-[#4F7F6C]",
       foreground: "text-white",
@@ -257,30 +260,114 @@ export const projects: Project[] = [
     }
   },
   {
-    title: "Project Four",
-    slug: "project-four",
-    industry: "Internal operations",
-    clientType: "Early-stage startup",
+    title: "goyohisgoyoh",
+    slug: "goyohisgoyoh",
+    industry: "Graphic design and illustration",
+    clientType: "Independent designer / illustrator",
     problem:
-      "Operational information lived in several tools, making handoffs and status checks slower than necessary.",
+      "The designer needed a portfolio site that could present visual work with a simple but distinctive brand system, while making it easy to publish new work and writing over time.",
     solution:
-      "JHB organized the workflow into a lightweight internal tool concept with clearer data ownership and team-facing views.",
+      "JHB built a Next.js portfolio and blog backed by Contentful, using a slate-led visual system, custom typography choices, and layout decisions that support the designer's identity without overwhelming the work.",
     workflowImprovement:
-      "Team members could understand work status faster and spend less time searching across disconnected sources.",
-    technologies: ["Next.js", "TypeScript", "Internal tools"],
+      "The designer can manage portfolio entries and blog content through Contentful while the public site keeps the work organized, branded, and easy to browse.",
+    technologies: ["Next.js", "TypeScript", "Contentful", "Tailwind CSS"],
     result:
-      "The team gained a more centralized operating picture and a clearer foundation for future automation.",
-    projectType: "Internal tool",
-    stage: "Placeholder",
-    deliverables: ["Dashboard concept", "Workflow model", "Integration plan"],
+      "The site gives the designer a more memorable digital home, with a CMS foundation that can grow alongside future projects, writing, and portfolio updates.",
+    projectType: "CMS portfolio website",
+    stage: "Built",
+    deliverables: [
+      "Portfolio website",
+      "Contentful CMS",
+      "Blog structure",
+      "Brand-led layout system"
+    ],
     summary:
-      "A lightweight internal operations flow for clearer team handoffs.",
-    heroImage: "Placeholder gradient visual for Project Four",
+      "A slate-toned CMS portfolio and blog for a graphic designer and illustrator.",
+    heroImage: "Placeholder image area for goyohisgoyoh portfolio website",
+    logos: [
+      {
+        src: "/work/goyohisgoyoh/logo.png",
+        alt: "goyohisgoyoh keycap logo",
+        label: "goyohisgoyoh"
+      }
+    ],
+    highlights: {
+      sectionLabel: "Portfolio Highlights",
+      title:
+        "A quiet but distinctive portfolio system for a graphic designer and illustrator.",
+      description:
+        "goyohisgoyoh uses a restrained slate palette, specific typography, and a CMS-backed structure to keep the designer's work clear, memorable, and easy to update.",
+      items: [
+        {
+          eyebrow: "01",
+          title: "Brand-Led Visual System",
+          description:
+            "The site uses a focused slate color theme, deliberate type choices, and spacious composition to support the designer's identity without competing with the work itself.",
+          bullets: [
+            "Slate-led palette across cards and detail pages",
+            "Typography chosen to reinforce the designer's tone",
+            "Simple surfaces that keep illustration and design work central"
+          ],
+          image: {
+            alt: "Placeholder for goyohisgoyoh visual system",
+            hint: "Brand system and homepage direction"
+          },
+          layout: "feature"
+        },
+        {
+          eyebrow: "02",
+          title: "Work-First Portfolio Structure",
+          description:
+            "The portfolio is structured so visitors can move through projects quickly while still feeling the character of the designer's world through background, spacing, and layout.",
+          bullets: [
+            "Project-first browsing flow",
+            "Flexible layouts for design and illustration work",
+            "Reduced interface noise around visual assets"
+          ],
+          image: {
+            alt: "Placeholder for goyohisgoyoh portfolio structure",
+            hint: "Portfolio grid or project detail view"
+          }
+        },
+        {
+          eyebrow: "03",
+          title: "Contentful CMS Publishing Flow",
+          description:
+            "Contentful gives the designer a practical editing workflow for adding portfolio entries and blog posts without touching the codebase.",
+          bullets: [
+            "CMS-managed portfolio content",
+            "Blog publishing model",
+            "Reusable content fields for future growth"
+          ],
+          image: {
+            alt: "Placeholder for goyohisgoyoh Contentful CMS",
+            hint: "CMS model or publishing workflow"
+          }
+        },
+        {
+          eyebrow: "04",
+          title: "Blog and Portfolio Foundation",
+          description:
+            "The build creates a durable foundation for a living portfolio, giving the designer room to expand the site with new work, process writing, and future editorial sections.",
+          bullets: [
+            "Next.js front end",
+            "Contentful-backed content structure",
+            "Portfolio and blog architecture"
+          ],
+          image: {
+            alt: "Placeholder for goyohisgoyoh blog and portfolio foundation",
+            hint: "Blog index or expandable content system"
+          },
+          layout: "feature"
+        }
+      ]
+    },
     screenshots: [],
+    externalUrl: "https://goyohisgoyoh.com",
     palette: {
-      background: "from-indigo-950 via-blue-600 to-teal-200",
+      background: "from-slate-950 via-slate-700 to-slate-300",
       foreground: "text-white",
-      accent: "bg-teal-200"
+      accent: "bg-slate-300"
     }
   }
 ];

@@ -45,7 +45,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
     notFound();
   }
 
-  const isGrace = project.slug === "project-three";
+  const isGrace = project.slug === "grace-rest-skin-studio";
 
   return (
     <main className="bg-white text-zinc-950">
@@ -58,7 +58,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
       <section className="mx-auto w-full max-w-6xl px-4 py-8 md:px-5">
         <dl
-          className={`grid grid-cols-2 gap-4 border-b pb-5 ${
+          className={`grid grid-cols-2 gap-4 border-b pb-5 md:grid-cols-3 ${
             isGrace ? "border-[#4F7F6C]/25" : "border-zinc-200"
           }`}
         >
@@ -72,6 +72,19 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             <dt className="mb-1 text-sm text-zinc-950">Deliverables</dt>
             <dd className={`text-sm ${isGrace ? "text-[#4F7F6C]" : "text-zinc-500"}`}>
               {project.deliverables.join(", ")}
+            </dd>
+          </div>
+          <div>
+            <dt className="mb-1 text-sm text-zinc-950">Live Link</dt>
+            <dd className={`text-sm ${isGrace ? "text-[#4F7F6C]" : "text-zinc-500"}`}>
+              <a
+                className="underline underline-offset-4 transition hover:text-zinc-950"
+                href={project.externalUrl ?? ""}
+                rel={project.externalUrl ? "noreferrer" : undefined}
+                target={project.externalUrl ? "_blank" : undefined}
+              >
+                Visit site
+              </a>
             </dd>
           </div>
         </dl>

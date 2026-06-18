@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { HomeHero } from "@/components/home-hero";
 import { ProjectVisual } from "@/components/project-visual";
-import { contactEmail, externalFormUrl, projects } from "@/lib/projects";
+import { ServicesAccordion } from "@/components/services-accordion";
+import { externalFormUrl, projects } from "@/lib/projects";
 
 export default function HomePage() {
   return (
@@ -50,20 +51,7 @@ export default function HomePage() {
         id="services"
       >
         <p className="text-sm text-zinc-500">Services</p>
-        <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
-          {[
-            "Business websites",
-            "Booking and reservation flows",
-            "Order workflow systems",
-            "Customer dashboards",
-            "Internal automation",
-            "Existing tool integrations"
-          ].map((service) => (
-            <div className="rounded-[8px] bg-zinc-100 p-5" key={service}>
-              {service}
-            </div>
-          ))}
-        </div>
+        <ServicesAccordion />
       </section>
 
       <section
@@ -119,7 +107,6 @@ export default function HomePage() {
               View work
             </Link>
           </div>
-          <p className="mt-4 text-sm text-zinc-500">{contactEmail}</p>
         </div>
       </section>
     </main>

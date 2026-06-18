@@ -11,42 +11,35 @@ import { projects } from "@/lib/projects";
 const defaultHero = {
   title: "Workflows Made Simple",
   copy:
-    "JHB is a New York-based development studio building custom websites and web apps for brands, services, and local businesses."
+    "JHB web studio is a New York-based development studio building custom websites and web apps for brands, services, and local businesses."
 };
 const defaultHeroTitleLines = ["Workflows", "Made", "Simple"];
 export function HomeHero() {
   const [activeSlug, setActiveSlug] = useState<string | undefined>();
   const [menuOpen, setMenuOpen] = useState(false);
   const [isDesktopLayout, setIsDesktopLayout] = useState(false);
-  const [isMobileLayout, setIsMobileLayout] = useState(false);
   const activeProject = projects.find((project) => project.slug === activeSlug);
   const desktopActiveProject = isDesktopLayout ? activeProject : undefined;
 
   useEffect(() => {
     const desktopMediaQuery = window.matchMedia("(min-width: 772px)");
-    const mobileMediaQuery = window.matchMedia("(max-width: 771px)");
     const syncLayout = () => {
       setIsDesktopLayout(desktopMediaQuery.matches);
-      setIsMobileLayout(mobileMediaQuery.matches);
     };
 
     syncLayout();
 
     if (typeof desktopMediaQuery.addEventListener === "function") {
       desktopMediaQuery.addEventListener("change", syncLayout);
-      mobileMediaQuery.addEventListener("change", syncLayout);
 
       return () => {
         desktopMediaQuery.removeEventListener("change", syncLayout);
-        mobileMediaQuery.removeEventListener("change", syncLayout);
       };
     }
 
     desktopMediaQuery.addListener(syncLayout);
-    mobileMediaQuery.addListener(syncLayout);
     return () => {
       desktopMediaQuery.removeListener(syncLayout);
-      mobileMediaQuery.removeListener(syncLayout);
     };
   }, []);
 
@@ -76,7 +69,7 @@ export function HomeHero() {
         </div>
 
         <header
-          className={`absolute inset-x-0 top-0 z-20 grid grid-cols-3 items-center px-4 py-3 md:px-5 ${
+          className={`absolute inset-x-0 top-0 z-20 flex items-center justify-between px-4 py-3 md:grid md:grid-cols-3 md:px-5 ${
             desktopActiveProject ? "text-white" : "text-zinc-950"
           }`}
         >
@@ -92,15 +85,20 @@ export function HomeHero() {
             Menu
           </button>
           <Link
-            className="focus-ring justify-self-center text-sm font-medium uppercase tracking-[0.24em]"
+            className="focus-ring text-right text-sm font-medium uppercase tracking-[0.24em] md:justify-self-center md:text-center"
             href="/"
           >
             jhb web studio
           </Link>
-          <div className="justify-self-end">
+          <div className="hidden justify-self-end md:block">
             <ContactIcon inverted={Boolean(desktopActiveProject)} />
           </div>
         </header>
+
+        <ContactIcon
+          className="fixed bottom-4 right-4 z-30 md:hidden"
+          inverted={Boolean(desktopActiveProject)}
+        />
 
         <div className="relative z-10 min-h-dvh w-full px-4 pb-6 pt-20 md:px-5">
           <div className="hidden min-[772px]:absolute min-[772px]:left-5 min-[772px]:top-1/2 min-[772px]:block min-[772px]:-translate-y-1/2">
@@ -149,64 +147,35 @@ export function HomeHero() {
 
           <div className="flex h-[calc(100dvh-6.5rem)] items-center justify-center min-[772px]:hidden">
             <div className="h-full w-full max-w-5xl">
-              {isMobileLayout ? (
-                <div className="relative h-full w-full">
-                  <div className="absolute inset-x-0 top-0 flex flex-col gap-8 pt-[5rem]">
-                    <div className="flex w-full justify-end">
-                      <h1
-                        className="font-display mr-0 min-w-0 text-right text-[clamp(3rem,14vw,4.2rem)] leading-[0.9] tracking-tight text-zinc-950"
-                        key="headline-responsive-mobile"
-                      >
-                        {defaultHeroTitleLines.map((line) => (
-                          <span className="preview-fade-in-up block" key={line}>
-                            {line}
-                          </span>
-                        ))}
-                      </h1>
-                    </div>
-
-                    <div className="flex w-full justify-end">
-                      <div
-                        className="preview-fade-in-up ml-auto min-w-0 max-w-[16rem] text-right text-sm leading-relaxed text-zinc-800"
-                        key="copy-responsive-mobile"
-                      >
-                        {defaultHero.copy}
-                      </div>
-                    </div>
+              <div className="relative h-full w-full">
+                <div className="absolute inset-x-0 top-0 flex flex-col gap-8 pt-[5rem]">
+                  <div className="flex w-full justify-end">
+                    <h1
+                      className="font-display mr-0 min-w-0 text-right text-[clamp(3rem,14vw,4.2rem)] leading-[0.9] tracking-tight text-zinc-950"
+                      key="headline-responsive-mobile"
+                    >
+                      {defaultHeroTitleLines.map((line) => (
+                        <span className="preview-fade-in-up block" key={line}>
+                          {line}
+                        </span>
+                      ))}
+                    </h1>
                   </div>
 
-                  <div className="absolute bottom-0 left-0 flex w-full justify-start">
-                    <ProjectPills mobileDirect projects={projects} />
+                  <div className="flex w-full justify-end">
+                    <div
+                      className="preview-fade-in-up ml-auto min-w-0 max-w-[16rem] text-right text-sm leading-relaxed text-zinc-800"
+                      key="copy-responsive-mobile"
+                    >
+                      {defaultHero.copy}
+                    </div>
                   </div>
                 </div>
-              ) : (
-                <>
-                  <div className="pointer-events-none flex w-full justify-center">
-                    <div className="mx-auto grid w-full max-w-4xl grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-center gap-5 text-left">
-                      <h1
-                        className="font-display min-w-0 text-right text-[clamp(3.5rem,8vw,5.3rem)] leading-[0.9] tracking-tight text-zinc-950"
-                        key="headline-responsive"
-                      >
-                        {defaultHeroTitleLines.map((line) => (
-                          <span className="preview-fade-in-up block" key={line}>
-                            {line}
-                          </span>
-                        ))}
-                      </h1>
-                      <div
-                        className="preview-fade-in-up min-w-0 self-center text-left text-base leading-relaxed text-zinc-800"
-                        key="copy-responsive"
-                      >
-                        {defaultHero.copy}
-                      </div>
-                    </div>
-                  </div>
 
-                  <div className="flex w-full justify-center">
-                    <ProjectPills mobileDirect projects={projects} />
-                  </div>
-                </>
-              )}
+                <div className="absolute bottom-0 left-0 flex w-full justify-start">
+                  <ProjectPills mobileDirect projects={projects} />
+                </div>
+              </div>
             </div>
           </div>
 

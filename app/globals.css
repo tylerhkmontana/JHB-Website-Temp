@@ -68,6 +68,131 @@ a {
   animation: preview-fade-in-up 420ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+.services-accordion {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.service-accordion-card {
+  display: grid;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--soft);
+  transition:
+    background-color 260ms ease,
+    box-shadow 260ms ease,
+    min-height 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.service-accordion-card[data-state="expanded"] {
+  background: #e9e9ec;
+  box-shadow: inset 0 0 0 1px rgba(9, 9, 11, 0.04);
+}
+
+.service-accordion-trigger {
+  display: flex;
+  min-height: 4rem;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  padding: 1.25rem;
+  text-align: left;
+}
+
+.service-accordion-icon {
+  position: relative;
+  display: inline-flex;
+  width: 1rem;
+  height: 1rem;
+  flex: 0 0 auto;
+}
+
+.service-accordion-icon::before,
+.service-accordion-icon::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.875rem;
+  height: 1.5px;
+  border-radius: 999px;
+  background: currentColor;
+  content: "";
+  transform: translate(-50%, -50%);
+  transition: transform 260ms ease;
+}
+
+.service-accordion-icon::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.service-accordion-card[data-state="expanded"]
+  .service-accordion-icon::after {
+  transform: translate(-50%, -50%) rotate(0deg);
+}
+
+.service-accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  padding: 0 1.25rem;
+  transition:
+    grid-template-rows 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    padding 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 260ms ease;
+  opacity: 0;
+}
+
+.service-accordion-panel > p {
+  min-height: 0;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+
+.service-accordion-card[data-state="expanded"] .service-accordion-panel {
+  grid-template-rows: 1fr;
+  padding: 0 1.25rem 1.35rem;
+  opacity: 1;
+}
+
+@media (min-width: 768px) {
+  .services-accordion {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .services-accordion {
+    align-items: start;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .service-accordion-card {
+    min-height: 4rem;
+  }
+
+  .service-accordion-card[data-state="expanded"] {
+    grid-column: span 2;
+    min-height: 15.5rem;
+  }
+
+  .service-accordion-card[data-state="expanded"] .service-accordion-trigger {
+    align-items: flex-start;
+  }
+
+  .service-accordion-card[data-state="expanded"] .service-accordion-panel {
+    align-self: end;
+    padding: 0 1.5rem 1.5rem clamp(1.5rem, 22%, 8rem);
+  }
+}
+
 @keyframes logo-spin-slow {
   from {
     transform: rotate(0deg);
@@ -124,7 +249,8 @@ a {
 }
 
 .menu-overlay-header,
-.menu-overlay-body {
+.menu-overlay-body,
+.menu-overlay-contact {
   opacity: 0;
   transform: translateY(24px);
   transition:
@@ -133,7 +259,6 @@ a {
 }
 
 .menu-overlay-item,
-.menu-overlay-card,
 .menu-overlay-case-studies {
   opacity: 0;
   transform: translateY(22px);
@@ -148,8 +273,8 @@ a {
 
 .menu-overlay[data-state="open"] .menu-overlay-header,
 .menu-overlay[data-state="open"] .menu-overlay-body,
+.menu-overlay[data-state="open"] .menu-overlay-contact,
 .menu-overlay[data-state="open"] .menu-overlay-item,
-.menu-overlay[data-state="open"] .menu-overlay-card,
 .menu-overlay[data-state="open"] .menu-overlay-case-studies {
   opacity: 1;
   transform: translateY(0);
@@ -157,19 +282,33 @@ a {
 
 .menu-overlay[data-state="closed"] .menu-overlay-header,
 .menu-overlay[data-state="closed"] .menu-overlay-body,
+.menu-overlay[data-state="closed"] .menu-overlay-contact,
 .menu-overlay[data-state="closed"] .menu-overlay-item,
-.menu-overlay[data-state="closed"] .menu-overlay-card,
 .menu-overlay[data-state="closed"] .menu-overlay-case-studies {
   transition-duration: 650ms;
+}
+
+.menu-overlay-case-studies nav {
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .menu-overlay-case-studies nav {
+    align-items: flex-start;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .menu-overlay,
   .menu-overlay-header,
   .menu-overlay-body,
+  .menu-overlay-contact,
   .menu-overlay-item,
-  .menu-overlay-card,
   .menu-overlay-case-studies,
+  .service-accordion-card,
+  .service-accordion-icon::before,
+  .service-accordion-icon::after,
+  .service-accordion-panel,
   .logo-spin-slow {
     animation: none;
     opacity: 1;
