@@ -4,6 +4,11 @@
 
 - Standardized the home hero responsive breakpoint so all widths below `772px` use the mobile layout, removing the previous gap between `566px` and `771px`.
 - Kept the desktop hero behavior at `772px` and above for hover preview, centered project pills, and desktop headline/copy layout.
+- Updated project detail hero visuals to use a neutral `#E4E4E7` background and initially hide the mockup's primary button tiles on mobile.
+- Reverted the project detail hero background back to the project palette gradient and moved the detail hero caption wrapper farther from the mockup by increasing its bottom offset.
+- Switched the shared mockup internals to a height-aware layout so side panels, button tiles, and body detail lines now hide progressively as the measured mockup wrapper gets shorter.
+- Reduced the shared mockup's default non-compact height from `72%` to `60%`.
+- Expanded the height-aware mockup hiding rules so tablet and desktop layouts also drop internal panels and button rows when the measured mockup wrapper becomes too short.
 
 ## 2026-06-05
 

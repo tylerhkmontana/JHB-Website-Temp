@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useRef, useState, type RefObject } from "react";
 import type { Project } from "@/lib/projects";
 
 type ProjectVisualProps = {
@@ -9,6 +12,7 @@ type ProjectVisualProps = {
   neutralLogoPreview?: boolean;
   showCaption?: boolean;
   logoOnly?: boolean;
+  heroBackgroundClassName?: string;
 };
 
 export function ProjectVisual({
@@ -19,19 +23,33 @@ export function ProjectVisual({
   showOverlay = false,
   neutralLogoPreview = false,
   showCaption = true,
-  logoOnly = false
+  logoOnly = false,
+  heroBackgroundClassName
 }: ProjectVisualProps) {
   const mock = getProjectMock(project);
   const isHappyTuna = project.slug === "project-one";
   const isBeauty = project.slug === "project-two" || project.slug === "project-three";
   const isGrace = project.slug === "project-three";
+  const mockupRef = useRef<HTMLDivElement | null>(null);
+  const mockupHeight = useElementHeight(mockupRef);
   const logoOnlyBackground = getLogoOnlyBackground(project.slug);
+  const backgroundClassName =
+    heroBackgroundClassName ?? `bg-gradient-to-br ${project.palette.background}`;
+  const hasMeasuredMockup = mockupHeight > 0;
+  const minBodyDetailHeight = compactMockup ? 170 : 250;
+  const minPrimaryItemsHeight = compactMockup ? 220 : 340;
+  const minSidePanelHeight = compactMockup ? 260 : 380;
+  const minStatusPanelHeight = compactMockup ? 300 : 460;
+  const showBodyDetail = !hasMeasuredMockup || mockupHeight >= minBodyDetailHeight;
+  const showPrimaryItems = !hasMeasuredMockup || mockupHeight >= minPrimaryItemsHeight;
+  const showSidePanel = !hasMeasuredMockup || mockupHeight >= minSidePanelHeight;
+  const showStatusPanel = !hasMeasuredMockup || mockupHeight >= minStatusPanelHeight;
 
   return (
     <div
       aria-label={project.heroImage}
       className={`relative overflow-hidden rounded-[8px] ${
-        logoOnly ? logoOnlyBackground : `bg-gradient-to-br ${project.palette.background}`
+        logoOnly ? logoOnlyBackground : backgroundClassName
       } ${className}`}
       role="img"
     >
@@ -71,34 +89,37 @@ export function ProjectVisual({
           </div>
         ) : (
           <div
+            ref={mockupRef}
             className={`relative w-full max-w-[760px] ${
-              compactMockup ? "h-[53%] min-h-[18rem] -translate-y-[10%]" : "h-[72%]"
+              compactMockup ? "h-[53%] min-h-[18rem] -translate-y-[10%]" : "h-[60%]"
             }`}
           >
-            <div
-              className={`absolute left-0 hidden w-[34%] rounded-[8px] border border-white/20 bg-white/15 shadow-2xl backdrop-blur-md md:block ${
-                compactMockup ? "top-6 h-[64%] p-3" : "top-8 h-[70%] p-4"
-              }`}
-            >
+            {showSidePanel ? (
               <div
-                className={`rounded-full bg-white/60 ${
-                  compactMockup ? "mb-4 h-2 w-14" : "mb-5 h-2 w-16"
+                className={`absolute left-0 hidden w-[34%] rounded-[8px] border border-white/20 bg-white/15 shadow-2xl backdrop-blur-md md:block ${
+                  compactMockup ? "top-6 h-[64%] p-3" : "top-8 h-[70%] p-4"
                 }`}
-              />
-              <div className={compactMockup ? "space-y-2.5" : "space-y-3"}>
-                {mock.sideItems.map((item) => (
-                  <div
-                    className={`flex items-center justify-between rounded-[8px] bg-white/15 text-[11px] text-white/80 ${
-                      compactMockup ? "px-2.5 py-1.5" : "px-3 py-2"
-                    }`}
-                    key={item}
-                  >
-                    {item}
-                    <span className={`size-2 rounded-full ${project.palette.accent}`} />
-                  </div>
-                ))}
+              >
+                <div
+                  className={`rounded-full bg-white/60 ${
+                    compactMockup ? "mb-4 h-2 w-14" : "mb-5 h-2 w-16"
+                  }`}
+                />
+                <div className={compactMockup ? "space-y-2.5" : "space-y-3"}>
+                  {mock.sideItems.map((item) => (
+                    <div
+                      className={`flex items-center justify-between rounded-[8px] bg-white/15 text-[11px] text-white/80 ${
+                        compactMockup ? "px-2.5 py-1.5" : "px-3 py-2"
+                      }`}
+                      key={item}
+                    >
+                      {item}
+                      <span className={`size-2 rounded-full ${project.palette.accent}`} />
+                    </div>
+                  ))}
+                </div>
               </div>
-            </div>
+            ) : null}
 
             <div
               className={`absolute left-1/2 top-1/2 w-[78%] max-w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-[8px] border border-white/25 bg-white/90 text-zinc-950 shadow-2xl md:w-[58%] ${
@@ -117,9 +138,9 @@ export function ProjectVisual({
                 <span className={`size-3 rounded-full ${project.palette.accent}`} />
               </div>
               <div
-                className={`grid h-[calc(100%-2.25rem)] grid-rows-[1fr_auto] ${
-                  compactMockup ? "gap-3" : "gap-4"
-                }`}
+                className={`grid h-[calc(100%-2.25rem)] ${
+                  showPrimaryItems ? "grid-rows-[1fr_auto]" : "grid-rows-1"
+                } ${compactMockup ? "gap-3" : "gap-4"}`}
               >
                 <div className={`rounded-[8px] bg-zinc-100 ${compactMockup ? "p-2.5" : "p-3"}`}>
                   <div
@@ -140,16 +161,42 @@ export function ProjectVisual({
                       project={project}
                     />
                   </div>
-                  <div className={compactMockup ? "space-y-1.5" : "space-y-2"}>
-                    <div className="h-2 w-3/4 rounded-full bg-zinc-900/80" />
-                    <div className="h-2 w-1/2 rounded-full bg-zinc-300" />
-                  </div>
+                  {showBodyDetail ? (
+                    <div className={compactMockup ? "space-y-1.5" : "space-y-2"}>
+                      <div className="h-2 w-3/4 rounded-full bg-zinc-900/80" />
+                      <div className="h-2 w-1/2 rounded-full bg-zinc-300" />
+                    </div>
+                  ) : null}
                 </div>
-                <div className={compactMockup ? "grid grid-cols-3 gap-1.5" : "grid grid-cols-3 gap-2"}>
-                  {mock.primaryItems.map((item) => (
+                {showPrimaryItems ? (
+                  <div className={compactMockup ? "grid grid-cols-3 gap-1.5" : "grid grid-cols-3 gap-2"}>
+                    {mock.primaryItems.map((item) => (
+                      <div
+                        className={`rounded-[8px] bg-zinc-100 text-center text-[10px] font-medium leading-tight text-zinc-600 ${
+                          compactMockup ? "px-2 py-2.5" : "px-2 py-3"
+                        }`}
+                        key={item}
+                      >
+                        {item}
+                      </div>
+                    ))}
+                  </div>
+                ) : null}
+              </div>
+            </div>
+
+            {showStatusPanel ? (
+              <div
+                className={`absolute right-0 hidden w-[30%] rounded-[8px] border border-white/25 bg-zinc-950/70 text-white shadow-2xl backdrop-blur-md lg:block ${
+                  compactMockup ? "bottom-3 p-3" : "bottom-3 p-4"
+                }`}
+              >
+                <div className={compactMockup ? "mb-3 h-2 w-12 rounded-full bg-white/70" : "mb-4 h-2 w-14 rounded-full bg-white/70"} />
+                <div className={compactMockup ? "space-y-1.5" : "space-y-2"}>
+                  {mock.statusItems.map((item) => (
                     <div
-                      className={`rounded-[8px] bg-zinc-100 text-center text-[10px] font-medium leading-tight text-zinc-600 ${
-                        compactMockup ? "px-2 py-2.5" : "px-2 py-3"
+                      className={`rounded-[8px] bg-white/10 text-[11px] ${
+                        compactMockup ? "px-2.5 py-1.5" : "px-3 py-2"
                       }`}
                       key={item}
                     >
@@ -158,27 +205,7 @@ export function ProjectVisual({
                   ))}
                 </div>
               </div>
-            </div>
-
-            <div
-              className={`absolute right-0 hidden w-[30%] rounded-[8px] border border-white/25 bg-zinc-950/70 text-white shadow-2xl backdrop-blur-md lg:block ${
-                compactMockup ? "bottom-3 p-3" : "bottom-3 p-4"
-              }`}
-            >
-              <div className={compactMockup ? "mb-3 h-2 w-12 rounded-full bg-white/70" : "mb-4 h-2 w-14 rounded-full bg-white/70"} />
-              <div className={compactMockup ? "space-y-1.5" : "space-y-2"}>
-                {mock.statusItems.map((item) => (
-                  <div
-                    className={`rounded-[8px] bg-white/10 text-[11px] ${
-                      compactMockup ? "px-2.5 py-1.5" : "px-3 py-2"
-                    }`}
-                    key={item}
-                  >
-                    {item}
-                  </div>
-                ))}
-              </div>
-            </div>
+            ) : null}
           </div>
         )}
       </div>
@@ -189,11 +216,7 @@ export function ProjectVisual({
               <p className="text-xs uppercase tracking-[0.18em] text-white/70">
                 {project.projectType}
               </p>
-              <p
-                className={`font-display text-white ${
-                  compact ? "text-3xl" : "text-5xl"
-                }`}
-              >
+              <p className={`font-display text-white ${compact ? "text-3xl" : "text-5xl"}`}>
                 {project.title}
               </p>
             </div>
@@ -322,4 +345,31 @@ function getLogoOnlyBackground(slug: string) {
   }
 
   return "bg-zinc-200";
+}
+
+function useElementHeight<T extends HTMLElement>(ref: RefObject<T | null>) {
+  const [height, setHeight] = useState(0);
+
+  useEffect(() => {
+    const element = ref.current;
+
+    if (!element) {
+      return;
+    }
+
+    const updateHeight = () => {
+      setHeight(element.getBoundingClientRect().height);
+    };
+
+    updateHeight();
+
+    const observer = new ResizeObserver(() => {
+      updateHeight();
+    });
+
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [ref]);
+
+  return height;
 }

@@ -151,7 +151,7 @@ export function HomeHero() {
             <div className="h-full w-full max-w-5xl">
               {isMobileLayout ? (
                 <div className="relative h-full w-full">
-                  <div className="absolute inset-x-0 top-1/2 flex -translate-y-1/2 flex-col gap-8">
+                  <div className="absolute inset-x-0 top-0 flex flex-col gap-8 pt-[5rem]">
                     <div className="flex w-full justify-end">
                       <h1
                         className="font-display mr-0 min-w-0 text-right text-[clamp(3rem,14vw,4.2rem)] leading-[0.9] tracking-tight text-zinc-950"
