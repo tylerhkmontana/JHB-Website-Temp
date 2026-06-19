@@ -215,7 +215,7 @@ Mobile project view should follow the provided reference:
 
 - Minimal top navigation
 - Large project title
-- Three-column metadata row
+- Two-column metadata row
 - Large representative image
 - Continued project narrative below
 
@@ -225,14 +225,12 @@ Project detail content structure:
 - Problem
 - Provided solution
 - Improved workflow
-- Technologies used
 - Result or impact
 - Screenshots or link
 
 Required metadata:
 
 - Project Type
-- Stage
 - Deliverables
 
 Result/impact rules:
@@ -369,7 +367,7 @@ The first version is complete when:
 - Mobile project pill click navigates directly to the correct `/work/[slug]` page.
 - The menu view matches the approved layout direction: left navigation, center media, right CTA/highlight cards on desktop; stacked image/link/card layout on mobile.
 - Four placeholder projects exist in the data model and can be replaced with real project content.
-- Each project detail page includes metadata, hero image, problem, solution, workflow improvement, technologies, and result/impact.
+- Each project detail page includes metadata, hero image, problem, solution, workflow improvement, and result/impact.
 - Contact uses email and a simple external form with name, email, business type, and message fields.
 - The site avoids using Metalab's actual assets, copy, project names, or brand details.
 - The site is responsive on mobile and desktop with no overlapping text or controls.

@@ -58,7 +58,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
       <section className="mx-auto w-full max-w-6xl px-4 py-8 md:px-5">
         <dl
-          className={`grid grid-cols-2 gap-4 border-b pb-5 md:grid-cols-3 ${
+          className={`grid grid-cols-2 gap-4 border-b pb-5 ${
             isGrace ? "border-[#4F7F6C]/25" : "border-zinc-200"
           }`}
         >
@@ -74,47 +74,10 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               {project.deliverables.join(", ")}
             </dd>
           </div>
-          <div>
-            <dt className="mb-1 text-sm text-zinc-950">Live Link</dt>
-            <dd className={`text-sm ${isGrace ? "text-[#4F7F6C]" : "text-zinc-500"}`}>
-              <a
-                className="underline underline-offset-4 transition hover:text-zinc-950"
-                href={project.externalUrl ?? ""}
-                rel={project.externalUrl ? "noreferrer" : undefined}
-                target={project.externalUrl ? "_blank" : undefined}
-              >
-                Visit site
-              </a>
-            </dd>
-          </div>
         </dl>
       </section>
 
       <ProjectOverview isGrace={isGrace} project={project} />
-
-      <section
-        className={`mx-auto grid w-full max-w-6xl gap-10 border-t px-4 py-20 md:px-5 ${
-          isGrace ? "border-[#4F7F6C]/15" : "border-zinc-100"
-        }`}
-      >
-        <p className={`text-sm ${isGrace ? "text-[#4F7F6C]" : "text-zinc-500"}`}>
-          Technologies
-        </p>
-        <div className="flex flex-wrap gap-2">
-          {project.technologies.map((technology) => (
-            <span
-              className={`rounded-full px-4 py-2 text-sm ${
-                isGrace
-                  ? "bg-[#4F7F6C]/10 text-[#4F7F6C]"
-                  : "bg-zinc-100 text-zinc-950"
-              }`}
-              key={technology}
-            >
-              {technology}
-            </span>
-          ))}
-        </div>
-      </section>
     </main>
   );
 }

@@ -66,7 +66,6 @@ Required project content before launch:
 - Problem
 - Solution
 - Workflow improvement
-- Technologies
 - Result or impact
 
 Placeholder content is acceptable during initial setup only.

@@ -31,6 +31,7 @@ export function ProjectVisual({
   const isBeauty =
     project.slug === "iaesthetic" || project.slug === "grace-rest-skin-studio";
   const isGrace = project.slug === "grace-rest-skin-studio";
+  const isGoyohisgoyoh = project.slug === "goyohisgoyoh";
   const mockupRef = useRef<HTMLDivElement | null>(null);
   const mockupHeight = useElementHeight(mockupRef);
   const logoOnlyBackground = getLogoOnlyBackground(project.slug);
@@ -42,9 +43,27 @@ export function ProjectVisual({
   const minSidePanelHeight = compactMockup ? 260 : 380;
   const minStatusPanelHeight = compactMockup ? 300 : 460;
   const showBodyDetail = !hasMeasuredMockup || mockupHeight >= minBodyDetailHeight;
-  const showPrimaryItems = !hasMeasuredMockup || mockupHeight >= minPrimaryItemsHeight;
+  const showPrimaryItems =
+    !compactMockup &&
+    (!hasMeasuredMockup || mockupHeight >= minPrimaryItemsHeight);
   const showSidePanel = !hasMeasuredMockup || mockupHeight >= minSidePanelHeight;
   const showStatusPanel = !hasMeasuredMockup || mockupHeight >= minStatusPanelHeight;
+  const showBrowserIcon = !compactMockup;
+  const browserShellClassName = isGoyohisgoyoh
+    ? "border-white/35 bg-white text-[#1f2329]"
+    : "border-white/35 bg-white text-zinc-950";
+  const browserMutedLineClassName = isGoyohisgoyoh ? "bg-[#a4a5a9]" : "bg-zinc-300";
+  const browserStrongLineClassName = isGoyohisgoyoh
+    ? "bg-[#2e333a]"
+    : "bg-zinc-900/80";
+  const browserIconClassName = isGoyohisgoyoh ? "text-[#1f2329]" : "text-zinc-950";
+  const browserTileClassName = isGoyohisgoyoh
+    ? "bg-[#f1f0ec] text-[#555962]"
+    : "bg-zinc-100 text-zinc-600";
+  const browserIsLink = Boolean(project.externalUrl);
+  const browserInteractiveClassName =
+    "transition-transform duration-300 hover:scale-110";
+  const BrowserFrame = browserIsLink ? "a" : "div";
 
   return (
     <div
@@ -52,7 +71,6 @@ export function ProjectVisual({
       className={`relative overflow-hidden rounded-[8px] ${
         logoOnly ? logoOnlyBackground : backgroundClassName
       } ${className}`}
-      role="img"
     >
       {logoOnly ? null : (
         <div className="absolute inset-0 z-0 opacity-70">
@@ -92,7 +110,7 @@ export function ProjectVisual({
           <div
             ref={mockupRef}
             className={`relative w-full max-w-[760px] ${
-              compactMockup ? "h-[53%] min-h-[18rem] -translate-y-[10%]" : "h-[60%]"
+              compactMockup ? "h-[60%] -translate-y-[10%]" : "h-[60%]"
             }`}
           >
             {showSidePanel ? (
@@ -122,39 +140,37 @@ export function ProjectVisual({
               </div>
             ) : null}
 
-            <div
-              className={`absolute left-1/2 top-1/2 w-[78%] max-w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-[8px] border border-white/25 bg-white/90 text-zinc-950 shadow-2xl md:w-[58%] ${
-                compactMockup ? "h-full p-3" : "h-full p-4"
-              }`}
+            <BrowserFrame
+              aria-label={
+                browserIsLink ? `Visit ${project.title} site` : undefined
+              }
+              className={`absolute left-1/2 top-1/2 z-20 block w-[78%] max-w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-[8px] border shadow-2xl md:w-[58%] ${browserShellClassName} ${browserInteractiveClassName} ${
+                browserIsLink ? "focus-ring cursor-pointer focus-visible:scale-110" : ""
+              } h-full p-4`}
+              href={project.externalUrl || undefined}
+              rel={browserIsLink ? "noreferrer" : undefined}
+              target={browserIsLink ? "_blank" : undefined}
             >
-              <div className={compactMockup ? "mb-3 flex items-center justify-between" : "mb-4 flex items-center justify-between"}>
-                <div>
-                  <div
-                    className={`rounded-full bg-zinc-900/80 ${
-                      compactMockup ? "mb-1.5 h-2 w-[4.5rem]" : "mb-2 h-2 w-20"
-                    }`}
-                  />
-                  <div className={`rounded-full bg-zinc-300 ${compactMockup ? "h-2 w-28" : "h-2 w-32"}`} />
-                </div>
+              <div className="mb-4 flex justify-end">
                 <span className={`size-3 rounded-full ${project.palette.accent}`} />
               </div>
               <div
                 className={`grid h-[calc(100%-2.25rem)] ${
                   showPrimaryItems ? "grid-rows-[1fr_auto]" : "grid-rows-1"
-                } ${compactMockup ? "gap-3" : "gap-4"}`}
+                } gap-4`}
               >
-                <div className={`rounded-[8px] bg-zinc-100 ${compactMockup ? "p-2.5" : "p-3"}`}>
+                <div>
                   <div
-                    className={`mb-3 flex items-center justify-center overflow-hidden rounded-[8px] ${
-                      compactMockup ? "h-20 md:h-28" : "h-24 md:h-32"
-                    } ${
+                    className={`mb-3 flex h-24 items-center justify-center overflow-hidden rounded-[8px] md:h-32 ${
                       isHappyTuna && !neutralLogoPreview
                         ? "bg-[#EE2C4D]"
                         : isGrace
                           ? "bg-[#4F7F6C]"
+                        : isGoyohisgoyoh
+                          ? "bg-[#555962]"
                         : isBeauty
                           ? "bg-[#efe1dd]"
-                          : "bg-gradient-to-br from-zinc-300 to-zinc-100"
+                        : "bg-gradient-to-br from-zinc-300 to-zinc-100"
                     }`}
                   >
                     <ProjectLogoPreview
@@ -164,8 +180,8 @@ export function ProjectVisual({
                   </div>
                   {showBodyDetail ? (
                     <div className={compactMockup ? "space-y-1.5" : "space-y-2"}>
-                      <div className="h-2 w-3/4 rounded-full bg-zinc-900/80" />
-                      <div className="h-2 w-1/2 rounded-full bg-zinc-300" />
+                      <div className={`h-2 w-3/4 rounded-full ${browserStrongLineClassName}`} />
+                      <div className={`h-2 w-1/2 rounded-full ${browserMutedLineClassName}`} />
                     </div>
                   ) : null}
                 </div>
@@ -173,7 +189,7 @@ export function ProjectVisual({
                   <div className={compactMockup ? "grid grid-cols-3 gap-1.5" : "grid grid-cols-3 gap-2"}>
                     {mock.primaryItems.map((item) => (
                       <div
-                        className={`rounded-[8px] bg-zinc-100 text-center text-[10px] font-medium leading-tight text-zinc-600 ${
+                        className={`rounded-[8px] text-center text-[10px] font-medium leading-tight ${browserTileClassName} ${
                           compactMockup ? "px-2 py-2.5" : "px-2 py-3"
                         }`}
                         key={item}
@@ -184,7 +200,22 @@ export function ProjectVisual({
                   </div>
                 ) : null}
               </div>
-            </div>
+              {showBrowserIcon ? (
+                <span
+                  aria-hidden="true"
+                  className={`absolute bottom-4 right-4 inline-flex size-8 items-center justify-center ${browserIconClassName}`}
+                >
+                  <LiveLinkIcon />
+                </span>
+              ) : null}
+              {browserIsLink ? (
+                <span
+                  className="sr-only"
+                >
+                  Visit {project.title} site
+                </span>
+              ) : null}
+            </BrowserFrame>
 
             {showStatusPanel ? (
               <div
@@ -226,6 +257,45 @@ export function ProjectVisual({
         </div>
       ) : null}
     </div>
+  );
+}
+
+function LiveLinkIcon() {
+  return (
+    <svg
+      aria-hidden="true"
+      className="size-7"
+      fill="none"
+      viewBox="0 0 32 32"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <circle
+        cx="15"
+        cy="15"
+        r="11"
+        stroke="currentColor"
+        strokeWidth="2.2"
+      />
+      <path
+        d="M4.5 15h21M15 4c-3 3.2-4.5 6.9-4.5 11s1.5 7.8 4.5 11M15 4c3 3.2 4.5 6.9 4.5 11"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeWidth="2.2"
+      />
+      <path
+        d="M7.5 10h15M7.5 20h9"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeWidth="2.2"
+      />
+      <path
+        d="m17 17 9 4-4.1 1.4 4.1 4.1-2.5 2.5-4.1-4.1L18 29z"
+        fill="currentColor"
+        stroke="currentColor"
+        strokeLinejoin="round"
+        strokeWidth="1.4"
+      />
+    </svg>
   );
 }
 
@@ -343,7 +413,7 @@ function getLogoOnlyBackground(slug: string) {
   }
 
   if (slug === "goyohisgoyoh") {
-    return "bg-slate-800";
+    return "bg-[#1f2329]";
   }
 
   return "bg-zinc-200";

@@ -1,5 +1,20 @@
 # Log Spec
 
+## 2026-06-19
+
+- Restored the home preview side/status panels while keeping only the center browser's lower technology row and icon removed; compact center browser sizing now matches the detail browser treatment.
+- Simplified compact project preview mockups on the home page by removing only the center browser's lower technology tiles and live-link icon.
+- Simplified shared browser visuals to use one solid white browser card surface without an inner content-card background.
+- Removed the top-left text mockup bars from shared browser visuals and changed the browser icon to a bare bottom-right icon across all project browser components.
+- Replaced the first goyohisgoyoh highlight image with the updated desktop and mobile portfolio mockup.
+- Replaced the four goyohisgoyoh highlight placeholders with real static images for the brand system, portfolio structure, CMS publishing flow, and SEO foundation sections.
+- Replaced browser mockup live-link text with a compact custom globe/cursor icon. Browser mockups now scale on hover across all projects, while click navigation and the icon only appear when `externalUrl` is non-empty.
+- Changed project detail metadata to two equal columns for Project Type and Deliverables only, removing the Stage field from the rendered page requirements.
+- Changed the project visual visit behavior so the browser-style mockup itself links to the live site, with subtle in-browser text guidance and a hover scale effect.
+- Revised the project detail requirements so `/work/[slug]` pages no longer render a standalone technologies section.
+- Updated goyohisgoyoh direction to emphasize subtle uniqueness, zen-style emptiness, Contentful publishing, and SEO optimization instead of a slate-led brand.
+- Moved project visit guidance from the metadata container into the browser-style project visual and changed goyohisgoyoh visuals from slate to a space gray palette.
+
 ## 2026-06-17
 
 - Standardized the home hero responsive breakpoint so all widths below `772px` use the mobile layout, removing the previous gap between `566px` and `771px`.

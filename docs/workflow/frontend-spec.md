@@ -81,17 +81,17 @@ Required sections:
 
 - Minimal top navigation.
 - Large project title.
-- Three-column metadata row:
+- Two-column metadata row:
   - Project Type
-  - Stage
   - Deliverables
 - Large representative image.
+- Browser-style project visuals scale on hover and show a bare compact globe/cursor icon in the bottom-right corner.
+- If `externalUrl` is non-empty, the browser-style visual becomes the live-site link. If `externalUrl` is empty, the visual remains non-clickable.
 - Narrative sections:
   - Customer or industry
   - Problem
   - Provided solution
   - Improved workflow
-  - Technologies used
   - Result or impact
   - Screenshots or link
 

@@ -267,7 +267,7 @@ export const projects: Project[] = [
     problem:
       "The designer needed a portfolio site that could present visual work with a simple but distinctive brand system, while making it easy to publish new work and writing over time.",
     solution:
-      "JHB built a Next.js portfolio and blog backed by Contentful, using a slate-led visual system, custom typography choices, and layout decisions that support the designer's identity without overwhelming the work.",
+      "JHB built a Next.js portfolio and blog backed by Contentful, using a subtly unique brand system, custom typography choices, SEO optimization, and a zen-style layout that focuses on the beauty of emptiness.",
     workflowImprovement:
       "The designer can manage portfolio entries and blog content through Contentful while the public site keeps the work organized, branded, and easy to browse.",
     technologies: ["Next.js", "TypeScript", "Contentful", "Tailwind CSS"],
@@ -282,7 +282,7 @@ export const projects: Project[] = [
       "Brand-led layout system"
     ],
     summary:
-      "A slate-toned CMS portfolio and blog for a graphic designer and illustrator.",
+      "A subtle, zen-inspired CMS portfolio and blog for a graphic designer and illustrator.",
     heroImage: "Placeholder image area for goyohisgoyoh portfolio website",
     logos: [
       {
@@ -296,36 +296,38 @@ export const projects: Project[] = [
       title:
         "A quiet but distinctive portfolio system for a graphic designer and illustrator.",
       description:
-        "goyohisgoyoh uses a restrained slate palette, specific typography, and a CMS-backed structure to keep the designer's work clear, memorable, and easy to update.",
+        "goyohisgoyoh uses quiet uniqueness, generous empty space, specific typography, SEO-conscious structure, and a CMS-backed workflow to keep the designer's work clear, memorable, and easy to update.",
       items: [
         {
           eyebrow: "01",
-          title: "Brand-Led Visual System",
+          title: "Subtly Unique Visual System",
           description:
-            "The site uses a focused slate color theme, deliberate type choices, and spacious composition to support the designer's identity without competing with the work itself.",
+            "The site uses a space gray color theme, deliberate type choices, and spacious composition to create a distinct identity without competing with the work itself.",
           bullets: [
-            "Slate-led palette across cards and detail pages",
+            "Space gray palette across cards and detail pages",
             "Typography chosen to reinforce the designer's tone",
             "Simple surfaces that keep illustration and design work central"
           ],
           image: {
-            alt: "Placeholder for goyohisgoyoh visual system",
+            src: "/work/goyohisgoyoh/highlight-01-brand-system.png",
+            alt: "goyohisgoyoh desktop and mobile portfolio mockups showing navigation and poster work",
             hint: "Brand system and homepage direction"
           },
           layout: "feature"
         },
         {
           eyebrow: "02",
-          title: "Work-First Portfolio Structure",
+          title: "Zen Portfolio Structure",
           description:
-            "The portfolio is structured so visitors can move through projects quickly while still feeling the character of the designer's world through background, spacing, and layout.",
+            "The portfolio is structured around the beauty of emptiness, giving each project room to breathe while still carrying the designer's quiet point of view.",
           bullets: [
             "Project-first browsing flow",
             "Flexible layouts for design and illustration work",
             "Reduced interface noise around visual assets"
           ],
           image: {
-            alt: "Placeholder for goyohisgoyoh portfolio structure",
+            src: "/work/goyohisgoyoh/highlight-02-portfolio-structure.png",
+            alt: "goyohisgoyoh portfolio grid with posters, typography, and illustration work",
             hint: "Portfolio grid or project detail view"
           }
         },
@@ -340,22 +342,24 @@ export const projects: Project[] = [
             "Reusable content fields for future growth"
           ],
           image: {
-            alt: "Placeholder for goyohisgoyoh Contentful CMS",
+            src: "/work/goyohisgoyoh/highlight-03-contentful-flow.png",
+            alt: "CMS editing interface flowing into a published website layout",
             hint: "CMS model or publishing workflow"
           }
         },
         {
           eyebrow: "04",
-          title: "Blog and Portfolio Foundation",
+          title: "SEO-Ready Blog and Portfolio Foundation",
           description:
-            "The build creates a durable foundation for a living portfolio, giving the designer room to expand the site with new work, process writing, and future editorial sections.",
+            "The build creates a durable SEO-optimized foundation for a living portfolio, giving the designer room to expand the site with new work, process writing, and future editorial sections.",
           bullets: [
             "Next.js front end",
             "Contentful-backed content structure",
-            "Portfolio and blog architecture"
+            "SEO-minded portfolio and blog architecture"
           ],
           image: {
-            alt: "Placeholder for goyohisgoyoh blog and portfolio foundation",
+            src: "/work/goyohisgoyoh/highlight-04-seo-foundation.png",
+            alt: "Search result and upward arrow illustration representing SEO growth",
             hint: "Blog index or expandable content system"
           },
           layout: "feature"
@@ -365,9 +369,9 @@ export const projects: Project[] = [
     screenshots: [],
     externalUrl: "https://goyohisgoyoh.com",
     palette: {
-      background: "from-slate-950 via-slate-700 to-slate-300",
+      background: "from-[#1f2329] via-[#555962] to-[#a4a5a9]",
       foreground: "text-white",
-      accent: "bg-slate-300"
+      accent: "bg-[#a4a5a9]"
     }
   }
 ];
