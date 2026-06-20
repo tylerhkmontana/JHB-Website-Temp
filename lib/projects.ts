@@ -45,7 +45,6 @@ export type Project = {
 };
 
 export const contactEmail = "hello@jhb.studio";
-export const externalFormUrl = "/contact";
 
 export const projects: Project[] = [
   {
@@ -91,7 +90,7 @@ export const projects: Project[] = [
       }
     ],
     highlights: {
-      sectionLabel: "Platform Highlights",
+      sectionLabel: "Highlights",
       title:
         "A custom restaurant ordering platform built for customer checkout, staff operations, and delivery workflows.",
       description:
@@ -108,7 +107,8 @@ export const projects: Project[] = [
             "Stripe payment flow across web ordering"
           ],
           image: {
-            alt: "Placeholder for Happy Tuna checkout experience",
+            src: "/work/happytuna/highlight-01-customer-ordering.png",
+            alt: "Happy Tuna campaigns, memberships, gift cards, retention, and activity dashboard",
             hint: "Checkout or cart flow screenshot"
           },
           layout: "feature"
@@ -124,7 +124,8 @@ export const projects: Project[] = [
             "Nearest-branch matching with compatibility checks"
           ],
           image: {
-            alt: "Placeholder for Happy Tuna scheduling and delivery tools",
+            src: "/work/happytuna/highlight-02-smart-delivery.png",
+            alt: "Happy Tuna desktop ordering page and mobile scheduled order summary",
             hint: "Delivery timing or order scheduling screenshot"
           }
         },
@@ -139,7 +140,8 @@ export const projects: Project[] = [
             "Branch hours and operational status management"
           ],
           image: {
-            alt: "Placeholder for Happy Tuna branch and menu management",
+            src: "/work/happytuna/highlight-03-branch-menu.png",
+            alt: "Happy Tuna smart delivery and scheduling system illustration",
             hint: "Menu CMS or branch settings screenshot"
           }
         },
@@ -154,7 +156,8 @@ export const projects: Project[] = [
             "Refund and order action workflows"
           ],
           image: {
-            alt: "Placeholder for Happy Tuna operations dashboard",
+            src: "/work/happytuna/highlight-04-order-operations.png",
+            alt: "Happy Tuna branch menu controls and ordering availability dashboard",
             hint: "Order dashboard screenshot"
           },
           layout: "feature"
@@ -170,14 +173,15 @@ export const projects: Project[] = [
             "Gift card purchase and overview tools"
           ],
           image: {
-            alt: "Placeholder for Happy Tuna marketing dashboard",
+            src: "/work/happytuna/highlight-05-retention-marketing.png",
+            alt: "Happy Tuna order operations dashboard with pending, scheduled, and completed orders",
             hint: "Campaign or gift card dashboard screenshot"
           }
         }
       ]
     },
     screenshots: [],
-    externalUrl: "",
+    externalUrl: "https://order.happytuna.com/",
     palette: {
       background: "from-[#7f1026] via-[#EE2C4D] to-[#ff8aa0]",
       foreground: "text-white",
@@ -216,8 +220,83 @@ export const projects: Project[] = [
         label: "iAesthetic"
       }
     ],
+    highlights: {
+      sectionLabel: "Highlights",
+      title:
+        "A polished beauty service platform built for presentation, purchase, booking, search, and promotion.",
+      description:
+        "iAesthetic combines a fully custom aesthetic website with Stripe-powered service purchases, booking flows tied to purchases, SEO foundations, and built-in promotion tools.",
+      items: [
+        {
+          eyebrow: "01",
+          title: "Custom Aesthetic Website",
+          description:
+            "JHB designed and built a custom website that gives the brand a polished beauty-focused presence while keeping services clear and easy to browse.",
+          bullets: [
+            "Fully custom visual design",
+            "Beauty and skincare-focused presentation",
+            "Service pages built for clear discovery"
+          ],
+          image: {
+            src: "/work/beauty/iaesthetic-highlight-01-custom-website.png",
+            alt: "iAesthetic desktop and mobile website homepage mockups",
+            hint: "Homepage or service landing page"
+          },
+          layout: "feature"
+        },
+        {
+          eyebrow: "02",
+          title: "Stripe Service Purchase and Booking",
+          description:
+            "Customers can purchase services online through Stripe, then move into a booking flow based on the service they bought.",
+          bullets: [
+            "Online service purchase flow",
+            "Stripe payment integration",
+            "Booking path connected to purchased services"
+          ],
+          image: {
+            src: "/work/beauty/iaesthetic-highlight-02-booking-flow.png",
+            alt: "iAesthetic appointment booking modal with service, date, and time selection",
+            hint: "Checkout or booking flow"
+          }
+        },
+        {
+          eyebrow: "03",
+          title: "SEO Traffic Foundation",
+          description:
+            "SEO structure gives the site a stronger foundation for search visibility, helping the brand reach more people looking for beauty and skincare services.",
+          bullets: [
+            "SEO-ready site structure",
+            "Service content organized for search",
+            "Metadata support for traffic growth"
+          ],
+          image: {
+            src: "/work/beauty/iaesthetic-highlight-03-seo-foundation.png",
+            alt: "iAesthetic search, product, analytics, and growth illustration",
+            hint: "Search visibility or analytics view"
+          }
+        },
+        {
+          eyebrow: "04",
+          title: "Built-In Promotion Tools",
+          description:
+            "Promotion tools give the team a practical way to feature offers, campaigns, and service pushes without rebuilding the website.",
+          bullets: [
+            "Promotion management support",
+            "Featured offers for services",
+            "Marketing-ready content workflow"
+          ],
+          image: {
+            src: "/work/beauty/iaesthetic-highlight-04-promotion-tools.png",
+            alt: "iAesthetic promotion tools dashboard illustration with campaigns, gifts, and analytics",
+            hint: "Promotion dashboard or offer layout"
+          },
+          layout: "feature"
+        }
+      ]
+    },
     screenshots: [],
-    externalUrl: "",
+    externalUrl: "https://iaesthetic-v2.web.app/",
     palette: {
       background: "from-[#8c6f68] via-[#d8b7ae] to-[#efe1dd]",
       foreground: "text-white",
@@ -251,8 +330,83 @@ export const projects: Project[] = [
         label: "Grace Rest Skin Studio"
       }
     ],
+    highlights: {
+      sectionLabel: "Highlights",
+      title:
+        "A polished skincare web system built for presence, booking, search, and retention.",
+      description:
+        "Grace Rest Skin Studio combines an aesthetic custom website with SEO setup, Google profile support, native-app-style admin tools, and customer data foundations for future marketing.",
+      items: [
+        {
+          eyebrow: "01",
+          title: "Custom Aesthetic Website",
+          description:
+            "JHB designed and built the site from scratch to reflect the calm, refined atmosphere of the skincare studio while making services easier to understand.",
+          bullets: [
+            "Custom brand-led website design",
+            "Service-focused page structure",
+            "Visual direction tailored to skincare and wellness"
+          ],
+          image: {
+            src: "/work/beauty/grace-highlight-01-custom-website.png",
+            alt: "Grace Rest Skin Studio desktop and mobile homepage mockups",
+            hint: "Homepage or service page design"
+          },
+          layout: "feature"
+        },
+        {
+          eyebrow: "02",
+          title: "SEO and Google Profile Setup",
+          description:
+            "Search visibility work and Google profile setup gave the studio a stronger local discovery foundation, helping the business move toward twice the traffic.",
+          bullets: [
+            "SEO-ready page structure and metadata",
+            "Google Business Profile setup support",
+            "Local discovery improvements for service searches"
+          ],
+          image: {
+            src: "/work/beauty/grace-highlight-02-seo-google-profile.png",
+            alt: "Grace Rest Skin Studio local search, map, business profile, and growth illustration",
+            hint: "Search profile or local SEO view"
+          }
+        },
+        {
+          eyebrow: "03",
+          title: "CMS and Native-App Booking",
+          description:
+            "A custom CMS and booking workflow let the studio manage content and appointments through an app-like operational experience.",
+          bullets: [
+            "Custom CMS for service and site content",
+            "Booking system tailored to studio operations",
+            "Native-app-style management workflow"
+          ],
+          image: {
+            src: "/work/beauty/grace-highlight-03-cms-booking.png",
+            alt: "Grace Rest Skin Studio admin dashboard and mobile booking confirmation mockups",
+            hint: "CMS dashboard or booking management"
+          }
+        },
+        {
+          eyebrow: "04",
+          title: "Customer Retention Foundation",
+          description:
+            "Customer information is retained in a structured way so the studio can support follow-up, segmentation, and future marketing tools.",
+          bullets: [
+            "Customer information capture",
+            "Marketing-ready customer records",
+            "Foundation for follow-up and retention campaigns"
+          ],
+          image: {
+            src: "/work/beauty/grace-highlight-04-retention.png",
+            alt: "Grace Rest Skin Studio customer retention and marketing workflow illustration",
+            hint: "Customer records or marketing tools"
+          },
+          layout: "feature"
+        }
+      ]
+    },
     screenshots: [],
-    externalUrl: "",
+    externalUrl: "https://gracerestskinstudio.com/",
     palette: {
       background: "from-[#1f3b30] via-[#3d6656] to-[#4F7F6C]",
       foreground: "text-white",
@@ -292,7 +446,7 @@ export const projects: Project[] = [
       }
     ],
     highlights: {
-      sectionLabel: "Portfolio Highlights",
+      sectionLabel: "Highlights",
       title:
         "A quiet but distinctive portfolio system for a graphic designer and illustrator.",
       description:

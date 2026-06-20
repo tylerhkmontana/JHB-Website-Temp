@@ -131,6 +131,7 @@ Implemented source files:
 - `components/project-pills.tsx`
 - `components/project-visual.tsx`
 - `components/contact-icon.tsx`
+- `components/contact-modal.tsx`
 - `lib/projects.ts`
 
 The home hero and project detail pages currently use placeholder project content and CSS-generated placeholder visuals.

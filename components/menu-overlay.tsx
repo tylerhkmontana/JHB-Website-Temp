@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ContactIcon } from "@/components/contact-icon";
+import { useContactModal } from "@/components/contact-modal";
 import { ProjectPills } from "@/components/project-pills";
 import { projects } from "@/lib/projects";
 
@@ -16,7 +17,7 @@ const navItems = [
   { label: "Services", href: "/#services" },
   { label: "Approach", href: "/#approach" },
   { label: "About", href: "/#about" },
-  { label: "Contact", href: "/contact" }
+  { label: "Contact", href: "/#contact", opensContact: true }
 ];
 
 const MENU_EXIT_DURATION_MS = 650;
@@ -24,6 +25,7 @@ const MENU_EXIT_DURATION_MS = 650;
 export function MenuOverlay({ open, onClose }: MenuOverlayProps) {
   const [mounted, setMounted] = useState(open);
   const [visible, setVisible] = useState(open);
+  const { openContactModal } = useContactModal();
 
   useEffect(() => {
     if (open) {
@@ -103,17 +105,32 @@ export function MenuOverlay({ open, onClose }: MenuOverlayProps) {
             aria-label="Main menu"
             className="flex flex-col items-center md:items-end"
           >
-            {navItems.map((item, index) => (
-              <Link
-                className="menu-overlay-item focus-ring font-display text-4xl leading-tight text-zinc-950 transition hover:text-zinc-500 md:text-5xl"
-                href={item.href}
-                key={item.label}
-                onClick={onClose}
-                style={{ transitionDelay: `${160 + index * 90}ms` }}
-              >
-                {item.label}
-              </Link>
-            ))}
+            {navItems.map((item, index) =>
+              item.opensContact ? (
+                <button
+                  className="menu-overlay-item focus-ring font-display text-4xl leading-tight text-zinc-950 transition hover:text-zinc-500 md:text-5xl"
+                  key={item.label}
+                  onClick={() => {
+                    openContactModal();
+                    onClose();
+                  }}
+                  style={{ transitionDelay: `${160 + index * 90}ms` }}
+                  type="button"
+                >
+                  {item.label}
+                </button>
+              ) : (
+                <Link
+                  className="menu-overlay-item focus-ring font-display text-4xl leading-tight text-zinc-950 transition hover:text-zinc-500 md:text-5xl"
+                  href={item.href}
+                  key={item.label}
+                  onClick={onClose}
+                  style={{ transitionDelay: `${160 + index * 90}ms` }}
+                >
+                  {item.label}
+                </Link>
+              )
+            )}
           </nav>
 
           <div

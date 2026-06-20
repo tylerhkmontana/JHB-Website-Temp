@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ContactModalProvider } from "@/components/contact-modal";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -25,10 +26,12 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body suppressHydrationWarning>
-        {children}
-        <footer className="px-4 py-4 text-center text-[10px] uppercase tracking-[0.12em] text-zinc-400">
-          &copy;2026 JHB WEB STUDIO
-        </footer>
+        <ContactModalProvider>
+          {children}
+          <footer className="px-4 py-4 text-center text-[10px] uppercase tracking-[0.12em] text-zinc-400">
+            &copy;2026 JHB WEB STUDIO
+          </footer>
+        </ContactModalProvider>
       </body>
     </html>
   );

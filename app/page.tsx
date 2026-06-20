@@ -1,8 +1,9 @@
 import Link from "next/link";
+import { ContactModalTrigger } from "@/components/contact-modal";
 import { HomeHero } from "@/components/home-hero";
 import { ProjectVisual } from "@/components/project-visual";
 import { ServicesAccordion } from "@/components/services-accordion";
-import { externalFormUrl, projects } from "@/lib/projects";
+import { projects } from "@/lib/projects";
 
 export default function HomePage() {
   return (
@@ -94,12 +95,11 @@ export default function HomePage() {
             Start with the workflow that feels too manual.
           </h2>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link
+            <ContactModalTrigger
               className="focus-ring inline-flex rounded-full bg-zinc-950 px-5 py-3 text-sm !text-white transition hover:bg-zinc-700 hover:!text-white"
-              href={externalFormUrl}
             >
               Start a project
-            </Link>
+            </ContactModalTrigger>
             <Link
               className="focus-ring px-1 py-3 text-sm text-zinc-700 underline underline-offset-4 transition hover:text-zinc-950"
               href="/#work"

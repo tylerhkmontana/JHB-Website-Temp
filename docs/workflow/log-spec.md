@@ -1,5 +1,16 @@
 # Log Spec
 
+## 2026-06-20
+
+- Replaced the dedicated contact page with a shared contact form modal using a blurred backdrop on desktop and mobile, and added `Other` to the Project type dropdown.
+- Trimmed the contact modal to show only the form section.
+- Replaced the four Grace Rest Skin Studio highlight placeholders with real static images for the custom website, local search setup, CMS booking workflow, and customer retention foundation.
+- Replaced the four iAesthetic highlight placeholders with real static images for the custom website, booking flow, SEO foundation, and promotion tools.
+- Replaced the five Happy Tuna highlight placeholders with real static images in the requested 3, 4, 5, 1, 2 order.
+- Removed Grace Rest Skin Studio-specific green styling from project detail text, cards, borders, bullets, and placeholder media so it uses the same neutral detail-page colors as other projects.
+- Added custom iAesthetic highlights covering the custom aesthetic website, Stripe service purchases with booking, SEO traffic foundation, and built-in promotion tools.
+- Added custom Grace Rest Skin Studio highlights covering the custom aesthetic website, SEO and Google profile setup, CMS and native-app-style booking workflow, and retained customer information for marketing.
+
 ## 2026-06-19
 
 - Restored the home preview side/status panels while keeping only the center browser's lower technology row and icon removed; compact center browser sizing now matches the detail browser treatment.
